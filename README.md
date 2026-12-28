@@ -1,6 +1,6 @@
 # D&N Academy
 
-Website song ngữ (tiếng Việt mặc định, tiếng Anh ở `/en`), biểu mẫu đăng ký tư vấn lưu vào database, và trang quản trị ở `/admin`.
+Website song ngữ (tiếng Việt mặc định, tiếng Anh ở `/en`) với bốn trang: trang chủ, hồ sơ gia sư, câu chuyện, hỏi đáp. Kèm biểu mẫu đăng ký tư vấn lưu vào database, và trang quản trị ở `/admin`.
 
 Công nghệ: Next.js 16, React 19, TypeScript, libSQL (file SQLite khi chạy trên máy, Turso khi đưa lên mạng). Cần Node 22.18 trở lên.
 
@@ -26,12 +26,26 @@ Lệnh sẽ hỏi mật khẩu (ít nhất 12 ký tự). Chạy lại với cùn
 | Muốn sửa | File |
 |---|---|
 | Chữ tiếng Việt / tiếng Anh | `content/vi.ts`, `content/en.ts` |
-| Điểm số, học bổng, kết quả Cambridge, ai dạy môn nào | `content/facts.ts` |
-| Ảnh chân dung | Chép ảnh vào `public/images`, rồi điền đường dẫn ở `portraits` trong `content/facts.ts` |
+| Điểm số, học bổng, kết quả Cambridge | `content/facts.ts` |
+| Ảnh chân dung | Chép ảnh vào `public/images`, rồi điền đường dẫn ở `portrait` của người đó trong `content/facts.ts` |
 | Hiện số điện thoại và email | Đặt `CONTACT_DAT_PUBLIC=1` hoặc `CONTACT_NGUYEN_PUBLIC=1` trong `.env.local` (trên Vercel: Environment Variables, rồi deploy lại), khi người đó đã đồng ý |
 | Màu sắc, bố cục | `app/site.css` |
+| Tên ở đầu trang (chưa có logo) | `components/header.tsx`; biểu tượng trên tab: `app/icon.svg` |
+| Sơ đồ khu vực nhận lớp | `components/map.tsx`; tên khu vực ở `lib/labels.ts` và `areas` trong `content/en.ts` |
+| Tranh vẽ: thành phố, đồi chè, sân khấu, máy bay giấy | `components/scene.tsx` (màu theo giờ trong ngày nằm ở mục Hours của `app/site.css`) |
 
 Thêm một mục mới ở `vi.ts` mà quên dịch trong `en.ts` thì `npm run build` sẽ báo lỗi.
+
+## Thêm gia sư
+
+Ví dụ thêm người có mã `an`. Người này hiện ở trang chủ và trang hồ sơ trong nhóm gia sư, tách với hai founder.
+
+1. `content/facts.ts`: thêm `'an'` vào `PersonKey` và `tutorKeys`, rồi thêm điểm số, học bổng vào `facts`. Mục nào không có thì bỏ trống, trang tự ẩn mục đó.
+2. `content/vi.ts` và `content/en.ts`: thêm `an` vào `people.list` theo mẫu của người trước. `teaches` quyết định tên người đó hiện ở môn nào trên trang chủ.
+3. `lib/lead.ts` (`tutors`), `lib/labels.ts` (`tutorLabels`) và `form.options.tutor` trong `content/en.ts`: thêm `an` để phụ huynh chọn được trong biểu mẫu.
+4. `app/site.css`: chọn màu cho `.who-an` và `.plane-an`, chép từ `.who-dat` và `.plane-dat`.
+
+`npm run typecheck` sẽ báo nếu còn thiếu ở bước 1 đến 3.
 
 ## Đưa lên mạng (Vercel + Turso)
 
@@ -101,7 +115,6 @@ npm run test:api
 - `lib/lead.ts`: quy tắc kiểm tra dữ liệu, dùng chung cho trình duyệt và máy chủ
 - `lib/schema.ts`: cấu trúc database. Tính năng sau này (hồ sơ học sinh, lịch học, điểm danh) thêm bảng mới ở cuối danh sách, không sửa mục cũ
 
-## Nguồn ảnh
+## Tranh minh họa
 
-- Thư viện, lớp học: Unsplash (giấy phép Unsplash)
-- Landmark 81: Viet Phi, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:20210616_Ho_Chi_Minh_City_view_from_Thu_Duc_city.png). Giấy phép yêu cầu giữ tên tác giả dưới ảnh.
+Tranh trên web được vẽ bằng SVG ngay trong mã nguồn, không dùng ảnh của bên khác.

@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Logo } from '@/components/logo';
 import { requireAdmin } from '@/lib/auth';
 import { logout } from '../actions';
 
@@ -9,7 +8,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
   return (
     <>
       <header className="top">
-        <Logo />
+        <p className="brand">D&amp;N Academy</p>
         <nav aria-label="Quản trị">
           <Link href="/admin">Tổng quan</Link>
           <Link href="/admin/leads">Yêu cầu tư vấn</Link>

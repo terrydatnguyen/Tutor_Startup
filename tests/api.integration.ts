@@ -28,7 +28,7 @@ after(async () => {
   const stopped = new Promise((resolve) => server.once('exit', resolve));
   server.kill();
   await stopped;
-  rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  rmSync(folder, { recursive: true, force: true, maxRetries: 12, retryDelay: 200 });
 });
 
 const lead = { registrant: 'parent', name: 'Kiểm thử', phone: '0901234567', grade: '8', curriculum: 'moet', subjects: ['math', 'physics'], consent: true };

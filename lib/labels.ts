@@ -21,6 +21,8 @@ export const curriculumLabels: Record<Curriculum, string> = {
   'a-level': 'Cambridge AS & A-Level',
   other: 'Chương trình khác',
 };
+/** The only places where lessons are held. The form saves these names. */
+export const areaLabels = ['Vinhomes Central Park', 'Vinhomes Golden River', 'Quận 1', 'Quận 2', 'Quận 4', 'Bình Thạnh'];
 export const subjectLabels: Record<Subject, string> = {
   math: 'Toán học',
   physics: 'Vật lý',

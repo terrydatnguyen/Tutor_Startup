@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Logo } from '@/components/logo';
 import { content } from '@/content';
 import { fontClass } from '@/lib/fonts';
 import './site.css';
@@ -11,10 +10,10 @@ export default function GlobalNotFound() {
   return (
     <html lang="vi" className={fontClass}>
       <body>
-        <main className="section container not-found">
-          <Logo />
-          <h1 className="title">{vi.notFound.title}</h1>
-          <p className="lead">{vi.notFound.text}</p>
+        <main className="container not-found">
+          <p className="brand">D&amp;N Academy</p>
+          <h1>{vi.notFound.title}</h1>
+          <p>{vi.notFound.text}</p>
           <a className="button" href="/">{vi.notFound.back}</a>
           <p lang="en">{en.notFound.title}. <a href="/en">{en.notFound.back}</a></p>
         </main>

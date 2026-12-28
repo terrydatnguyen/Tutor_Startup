@@ -3,18 +3,15 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { content } from '@/content';
+import { founderKeys } from '@/content/facts';
 import { fontClass } from '@/lib/fonts';
 import { findPage, href, pageKeys, routes, type Lang, type PageKey } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
-import { FounderProfile } from './founder';
 import { Header } from './header';
+import { Faq, Final, Footer, Home, Legal, Records, Story, type PageProps } from './pages';
 import { RegisterProvider } from './register';
-import {
-  AboutFull, AboutIntro, Community, Contact, Faq, FinalCta, Footer, Founders, Hero, Highlights, Journey, Legal, Method,
-  MethodImage, Paths, Programs, Results, SubjectExplorer, Why, type SectionProps,
-} from './sections';
 
-export const viewport: Viewport = { themeColor: '#102C3C' };
+export const viewport: Viewport = { themeColor: '#C9E9F4' };
 
 export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode }) {
   const t = content[lang];
@@ -26,13 +23,13 @@ export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode
     url: siteUrl,
     logo: `${siteUrl}/icon.svg`,
     slogan: t.slogan,
-    founder: [t.founders.dat.name, t.founders.nguyen.name].map((name) => ({ '@type': 'Person', name })),
+    founder: founderKeys.map((key) => ({ '@type': 'Person', name: t.people.list[key].name })),
   };
   return (
     <html lang={lang} className={fontClass} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">{t.ui.skip}</a>
-        <RegisterProvider lang={lang} form={t.form} privacyHref={href(lang, 'privacy')}>
+        <RegisterProvider lang={lang} form={t.form} areas={t.areas} privacyHref={href(lang, 'privacy')}>
           <Header lang={lang} nav={t.nav} ui={t.ui} />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer t={t} lang={lang} />
@@ -47,27 +44,21 @@ function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 }
 
-const pages: Record<PageKey, (props: SectionProps) => ReactNode> = {
-  home: (p) => <><Hero {...p} /><Highlights {...p} /><AboutIntro {...p} /><Paths {...p} /><Founders {...p} /><Programs {...p} /><Why {...p} /><Method {...p} /><Results {...p} /><Community {...p} /><Faq {...p} /><FinalCta {...p} /></>,
-  about: (p) => <><AboutFull {...p} /><Why {...p} /><Community {...p} /><FinalCta {...p} /></>,
-  tutors: (p) => <><Founders {...p} top /><Paths {...p} /><FinalCta {...p} /></>,
-  dat: (p) => <><FounderProfile {...p} founder="dat" /><FinalCta {...p} /></>,
-  nguyen: (p) => <><FounderProfile {...p} founder="nguyen" /><FinalCta {...p} /></>,
-  programs: (p) => <><Programs {...p} top /><SubjectExplorer {...p} /><FinalCta {...p} /></>,
-  method: (p) => <><Method {...p} top /><MethodImage {...p} /><Journey {...p} /><FinalCta {...p} /></>,
-  results: (p) => <><Results {...p} top /><FinalCta {...p} /></>,
+const pages: Record<PageKey, (props: PageProps) => ReactNode> = {
+  home: (p) => <><Home {...p} /><Final {...p} /></>,
+  records: (p) => <><Records {...p} /><Final {...p} /></>,
+  story: (p) => <><Story {...p} /><Final {...p} /></>,
   faq: (p) => (
     <>
-      <Faq {...p} top />
-      <FinalCta {...p} />
+      <Faq {...p} />
+      <Final {...p} />
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: p.t.faq.items.map((item) => ({ '@type': 'Question', name: item.title, acceptedAnswer: { '@type': 'Answer', text: item.text } })),
+        mainEntity: p.t.faq.groups.flatMap((group) => group.items).map((item) => ({ '@type': 'Question', name: item.title, acceptedAnswer: { '@type': 'Answer', text: item.text } })),
       }} />
     </>
   ),
-  contact: (p) => <><Contact {...p} /><Journey {...p} /></>,
   privacy: (p) => <Legal title={p.t.meta.privacy.title} items={p.t.privacy} />,
   terms: (p) => <Legal title={p.t.meta.terms.title} items={p.t.terms} />,
 };

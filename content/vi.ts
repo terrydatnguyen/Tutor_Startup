@@ -1,396 +1,262 @@
 import {
-  curriculumLabels, goalLabels, modeLabels, registrantLabels, subjectLabels, tutorLabels,
+  areaLabels, curriculumLabels, goalLabels, modeLabels, registrantLabels, subjectLabels, tutorLabels,
 } from '@/lib/labels';
 import type { Curriculum, Goal, LeadErrorCode, Mode, Registrant, Subject, Tutor } from '@/lib/lead';
 import type { PageKey } from '@/lib/routes';
-import type { Level, SubjectKey } from './facts';
+import type { PersonKey } from './facts';
 
 type TextItem = { title: string; text: string };
+type PersonText = {
+  name: string; shortName: string; role: string; born: string; summary: string;
+  education: TextItem[]; achievements: string[]; volunteering: TextItem[]; projects: TextItem[];
+  skills: string[]; strengths: string[]; philosophy: string[];
+  /** Subjects this person takes, and for which curriculum. */
+  teaches: Partial<Record<Subject, string>>;
+  cases: { subject: string; format: string; duration: string; before: string; after: string; text: string }[];
+};
 
 export const vi = {
   meta: {
     home: {
-      title: 'D&N Academy – Gia sư và cố vấn học tập cá nhân hóa',
-      description:
-        'Gia sư 1 kèm 1 cho học sinh chương trình Bộ GD&ĐT, song ngữ và Cambridge tại TP.HCM. Đồng hành cùng học sinh Vinschool và cộng đồng Vinhomes.',
+      title: 'D&N Academy – Gia sư 1 kèm 1 cho học sinh Vinhomes Central Park, Golden River',
+      description: 'Gia sư 1 kèm 1 từ lớp 1 đến lớp 12, chương trình Bộ GD&ĐT, song ngữ và Cambridge. Nhận lớp tại Vinhomes Central Park, Golden River, Quận 1, Quận 2, Quận 4 và Bình Thạnh.',
     },
-    about: { title: 'Về D&N Academy', description: 'Câu chuyện, tầm nhìn, sứ mệnh và giá trị cốt lõi của đội ngũ gia sư D&N Academy.' },
-    tutors: { title: 'Đội ngũ gia sư', description: 'Hai nhà sáng lập, sinh viên Khoa học Máy tính – Trí tuệ Nhân tạo tại Đại học Bách khoa TP.HCM.' },
-    dat: { title: 'Nguyễn Tấn Đạt – Co-founder', description: 'Hồ sơ học thuật, học bổng và kinh nghiệm giảng dạy Toán, Vật lý, Tin học của Nguyễn Tấn Đạt.' },
-    nguyen: { title: 'Huỳnh Lâm Nguyên – Co-founder', description: 'Hồ sơ học thuật, kết quả Cambridge IGCSE, A-Level và học bổng của Huỳnh Lâm Nguyên.' },
-    programs: { title: 'Chương trình học', description: 'Chương trình Bộ GD&ĐT, song ngữ, Cambridge Primary, Lower Secondary, IGCSE và AS & A-Level.' },
-    method: { title: 'Phương pháp giảng dạy', description: 'Năm bước giảng dạy và lộ trình đồng hành cá nhân hóa tại D&N Academy.' },
-    results: { title: 'Kết quả học tập', description: 'Những trường hợp học sinh tiến bộ thực tế trong quá trình học cùng gia sư D&N Academy.' },
-    faq: { title: 'Câu hỏi thường gặp', description: 'Giải đáp về khối lớp, chương trình, hình thức học, học phí và quy trình đăng ký.' },
-    contact: { title: 'Liên hệ', description: 'Đăng ký tư vấn lộ trình học tập cùng D&N Academy.' },
+    records: { title: 'Hồ sơ gia sư', description: 'Học vấn, điểm số, học bổng và kinh nghiệm giảng dạy của Nguyễn Tấn Đạt và Huỳnh Lâm Nguyên.' },
+    story: { title: 'Câu chuyện của Đạt và Nguyên', description: 'Một người từ Vinschool, một người từ VAS và Cambridge: câu chuyện của hai nhà sáng lập D&N Academy.' },
+    faq: { title: 'Hỏi đáp', description: 'Giải đáp về khối lớp, chương trình, cách học, học phí và quy trình đăng ký tại D&N Academy.' },
     privacy: { title: 'Chính sách bảo mật', description: 'Cách D&N Academy thu thập, sử dụng và bảo vệ thông tin đăng ký.' },
     terms: { title: 'Điều khoản sử dụng', description: 'Điều khoản sử dụng website D&N Academy.' },
   } satisfies Record<PageKey, { title: string; description: string }>,
 
-  nav: {
-    home: 'Trang chủ', about: 'Về D&N', tutors: 'Đội ngũ gia sư', programs: 'Chương trình học',
-    method: 'Phương pháp giảng dạy', results: 'Kết quả học tập', faq: 'Câu hỏi thường gặp', contact: 'Liên hệ',
-  },
-  ui: {
-    skip: 'Đến nội dung chính',
-    menu: 'Menu',
-    closeMenu: 'Đóng',
-    mainNav: 'Điều hướng chính',
-    otherLang: 'English',
-    otherLangShort: 'EN',
-    register: 'Đăng ký tư vấn',
-    average: 'Trung bình',
-    illustration: 'Ảnh minh họa',
-    photo: 'Ảnh',
-  },
+  nav: { home: 'Trang chủ', records: 'Hồ sơ', story: 'Câu chuyện', faq: 'Hỏi đáp' },
+  ui: { skip: 'Đến nội dung chính', mainNav: 'Điều hướng chính', otherLang: 'English', otherLangShort: 'EN', pause: 'Dừng chuyển động', play: 'Bật chuyển động' },
   slogan: 'Vượt qua điểm số. Vượt qua giới hạn.',
 
   hero: {
-    eyebrow: 'Private Tutoring & Academic Mentoring',
-    headline: ['Không chỉ nâng cao điểm số.', 'Kiến tạo nền tảng cho tương lai.'],
-    lead: 'Đồng hành cùng học sinh Vinschool và cộng đồng Vinhomes trên hành trình chinh phục chương trình giáo dục Việt Nam, song ngữ và quốc tế Cambridge.',
-    text: 'Được sáng lập bởi hai sinh viên Khoa học Máy tính – Trí tuệ Nhân tạo tại Đại học Bách khoa TP.HCM, D&N Academy kết hợp nền tảng học thuật vững chắc, kinh nghiệm giáo dục quốc tế và phương pháp giảng dạy cá nhân hóa nhằm giúp mỗi học sinh phát triển theo đúng tiềm năng của mình.',
-    primary: 'Đăng ký tư vấn lộ trình học tập',
-    secondary: 'Khám phá đội ngũ gia sư',
-    imageAlt: 'Ba người trẻ cùng thảo luận bài học bên bàn gỗ trong phòng đầy sách',
+    title: ['Hai con đường học.', 'Một hành trình cùng em.'],
+    cta: 'Đăng ký học thử',
   },
-  highlights: {
-    title: 'Nền tảng học thuật của hai nhà sáng lập',
-    items: [
-      { value: '2', label: 'sinh viên Đại học Bách khoa TP.HCM' },
-      { value: '5', label: 'học bổng đại học' },
-      { value: '3', label: 'học bổng 100%' },
-      { value: '7.0–7.5', label: 'IELTS Overall' },
-      { value: '9.4–9.7', label: 'GPA trung bình THPT' },
-    ],
-    note: 'Nền tảng giáo dục Vinschool và Cambridge',
-  },
-
-  about: {
-    title: 'Hai nền tảng giáo dục. Một sứ mệnh chung.',
-    paragraphs: [
-      'D&N Academy được xây dựng bởi Nguyễn Tấn Đạt và Huỳnh Lâm Nguyên, hai sinh viên Đại học Bách khoa TP.HCM có chung niềm đam mê với giáo dục và phát triển con người.',
-      'Từng học tập trong môi trường Vinschool, VAS, Cambridge và đào tạo công nghệ quốc tế, chúng tôi hiểu rằng mỗi học sinh có một hành trình học tập khác nhau.',
-      'Có những học sinh cần củng cố kiến thức nền tảng. Có những học sinh đang gặp khó khăn khi chuyển tiếp giữa các chương trình giáo dục. Cũng có những học sinh mong muốn chinh phục các kỳ thi quốc tế hoặc phát triển năng lực vượt xa chương trình trên lớp.',
-      'D&N Academy không áp dụng một công thức chung cho tất cả học sinh. Thay vào đó, chúng tôi tập trung tìm hiểu năng lực, mục tiêu, thế mạnh và khó khăn của từng em để đề xuất một phương pháp học tập phù hợp.',
-      'Chúng tôi tin rằng điểm số phản ánh một phần kết quả học tập, nhưng sự tự tin, tư duy độc lập, khả năng tự học và niềm yêu thích khám phá kiến thức mới là nền tảng cho sự phát triển lâu dài.',
-    ],
-    more: 'Đọc câu chuyện của D&N',
-    imageAlt: 'Những kệ sách uốn cong trong một thư viện lớn',
-    visionTitle: 'Tầm nhìn',
-    vision: 'Trở thành một đội ngũ giáo dục đáng tin cậy, đồng hành cùng học sinh trong môi trường giáo dục Việt Nam và quốc tế.',
-    missionTitle: 'Sứ mệnh',
-    mission: 'Giúp học sinh hiểu sâu kiến thức, phát triển tư duy, xây dựng sự tự tin và từng bước đạt được những mục tiêu học tập phù hợp với tiềm năng của mình.',
-    valuesTitle: 'Giá trị cốt lõi',
-    values: [
-      { title: 'Cá nhân hóa', text: 'Lộ trình bắt đầu từ chính học sinh, không từ một giáo án có sẵn.' },
-      { title: 'Thấu hiểu', text: 'Lắng nghe khó khăn trước khi đưa ra lời khuyên.' },
-      { title: 'Phát triển năng lực học thuật', text: 'Hiểu đúng, hiểu sâu, rồi mới luyện nhanh.' },
-      { title: 'Tư duy độc lập', text: 'Khuyến khích học sinh tự lập luận và bảo vệ cách giải của mình.' },
-      { title: 'Không ngừng tiến bộ', text: 'So sánh với chính mình của tháng trước, không với bạn bên cạnh.' },
-      { title: 'Trung thực và trách nhiệm', text: 'Nói rõ điều làm được, điều chưa làm được và lý do.' },
-    ] as TextItem[],
-  },
-
-  paths: {
-    title: 'Hai hành trình học tập khác nhau. Một đội ngũ bổ trợ toàn diện.',
-    intro: 'Một người lớn lên cùng chương trình Việt Nam tại Vinschool và công nghệ. Một người đi qua mười hai năm VAS với chương trình Cambridge. Nhờ đó, D&N Academy hiểu cả hai môi trường: áp lực kiểm tra định kỳ ở trường Việt Nam lẫn cách đọc đề, trình bày và ôn syllabus của chương trình quốc tế.',
-    joint: 'Khoa học Máy tính – Trí tuệ Nhân tạo, Đại học Bách khoa TP.HCM',
-    dat: ['Vinschool Central Park', 'ADSE tại Aptech', 'RAISE Lab'],
-    nguyen: ['VAS, 2012–2024', 'Cambridge IGCSE', 'Cambridge A-Level'],
-    strengths: {
-      dat: [
-        'Trưởng thành từ môi trường Vinschool',
-        'Chương trình giáo dục Việt Nam',
-        'Giáo dục STEM',
-        'Lập trình và Khoa học máy tính',
-        'Trải nghiệm nghiên cứu AI',
-        'Đào tạo kỹ thuật phần mềm quốc tế',
-        'Kinh nghiệm dạy kèm 1 kèm 1 thực tế',
-        'Dạy học tình nguyện',
+  story: {
+    intro: {
+      title: 'Câu chuyện của Đạt và Nguyên',
+      text: 'Đạt theo chương trình Việt Nam ở Vinschool và học thêm lập trình. Nguyên học ở VAS suốt mười hai năm, vừa chương trình Việt Nam vừa Cambridge.',
+    },
+    chapters: {
+      dat: {
+        title: 'Đạt đi dạy từ khi còn là học sinh.',
+        caption: 'Tranh minh họa: một lớp học hè ở Bảo Lộc.',
+        moments: [
+          { title: '2023', text: 'Vào THPT Vinschool Central Park. Cùng năm, đoạt giải Ba học sinh giỏi Ngữ văn cấp Quận.' },
+          { title: '2024', text: 'Dạy tình nguyện cho trẻ em vùng đồng bào dân tộc thiểu số ở Bình Thuận.' },
+          { title: '2025', text: 'Lên Bảo Lộc, Lâm Đồng để dạy học và tổ chức sinh hoạt hè cho trẻ em.' },
+          { title: '2026', text: 'Tốt nghiệp THPT với 26.25/30 ba môn Toán, Vật lý, Tin học.' },
+        ],
+      },
+      nguyen: {
+        title: 'Nguyên đi mười hai năm với hai chương trình.',
+        caption: 'Tranh minh họa: một sân khấu trước giờ diễn thuyết.',
+        moments: [
+          { title: '2012', text: 'Bắt đầu học tại Vietnam Australia International School (VAS).' },
+          { title: 'IGCSE', text: 'Đạt 5 A* ở Biology, Chemistry, Computer Science, Mathematics và Physics.' },
+          { title: 'A-Level', text: 'Đạt A* Chemistry, A Mathematics và A Business.' },
+          { title: '2024', text: 'Hoàn thành chương trình phổ thông ở VAS và vào Đại học Bách khoa TP.HCM.' },
+          { title: '2026', text: 'Là diễn giả tại TEDxUIT HCM.' },
+        ],
+      },
+    },
+    meet: {
+      title: 'Hai con đường gặp nhau ở Bách khoa.',
+      text: 'Cùng ngành Khoa học Máy tính – Trí tuệ Nhân tạo, cùng thích dạy và học. Đạt hiểu áp lực kiểm tra ở trường Việt Nam. Nguyên hiểu cách đọc đề, trình bày và ôn syllabus Cambridge. Ghép hai phần đó lại, hai người lập D&N Academy với ba điều thống nhất từ đầu:',
+      beliefs: [
+        { title: 'Bắt đầu từ chỗ em vướng', text: 'Tìm hiểu năng lực, mục tiêu và khó khăn của em trước, rồi mới lên kế hoạch học.' },
+        { title: 'Hiểu rồi mới luyện nhanh', text: 'Nắm lý do và bản chất của bài, sau đó mới tăng độ khó và tốc độ.' },
+        { title: 'Cần gia sư ít dần', text: 'Đích đến là em tự học được, tự lập luận và tin vào cách giải của mình.' },
       ],
-      nguyen: [
-        'Trưởng thành từ môi trường VAS',
-        'Chương trình quốc tế Cambridge',
-        'Kết quả IGCSE và A-Level xuất sắc',
-        'Nền tảng vững về Tiếng Anh và Hóa học',
-        'Kinh nghiệm nói trước công chúng',
-        'Diễn giả TEDx',
-        'Giao tiếp học thuật và tư duy phản biện',
-      ],
+      records: 'Xem hồ sơ của hai người',
     },
   },
+  areas: areaLabels,
+  subjects: {
+    title: 'Em cần học môn nào?',
+    note: 'Bấm vào một môn để đăng ký học thử. Môn và lịch cụ thể được xác nhận khi trao đổi.',
+    order: ['math', 'physics', 'chemistry', 'english', 'biology', 'computer-science', 'programming', 'logic', 'business'] as Subject[],
+  },
+  team: {
+    title: 'Hai người lập ra D&N Academy',
+    tutors: 'Gia sư cùng dạy',
+    open: 'Xem hồ sơ',
+  },
+  places: {
+    title: 'Nhận lớp quanh sông Sài Gòn',
+    text: 'Hai khu Vinhomes và các quận ngay bên cạnh. Hiện chúng tôi chưa nhận lớp ở xa hơn.',
+    caption: 'Sơ đồ minh họa, không theo tỉ lệ.',
+  },
+  trial: {
+    title: 'Từ lúc đăng ký đến buổi học thử',
+    steps: [
+      { title: 'Đăng ký', text: 'Điền lớp, môn học, khu vực và khung giờ em rảnh.' },
+      { title: 'Trao đổi', text: 'Đạt hoặc Nguyên liên hệ để hiểu chương trình em đang học và chỗ em còn vướng.' },
+      { title: 'Học thử', text: 'Em học thử với gia sư hợp với môn và chương trình của mình.' },
+      { title: 'Quyết định', text: 'Thấy hợp thì hai bên mới thống nhất lộ trình, lịch học và học phí.' },
+    ],
+  },
 
-  founders: {
-    title: 'Hai người trực tiếp đồng hành cùng học sinh',
-    intro: 'D&N Academy hiện có hai gia sư, cũng chính là hai nhà sáng lập. Dưới đây là hồ sơ học thuật để phụ huynh tham khảo trước khi trao đổi.',
-    view: 'Xem hồ sơ',
-    registerWith: 'Đăng ký học cùng',
+  people: {
+    registerWith: 'cùng',
     placeholder: 'Ảnh chân dung sẽ được cập nhật',
     headings: {
-      record: 'Bảng thành tích', gpa: 'Điểm trung bình THPT', gpaNote: 'Thang điểm 10. Trục biểu đồ bắt đầu từ 9.0.',
-      grade: 'Lớp', exam: 'Kỳ thi tốt nghiệp THPT quốc gia', total: 'Tổng ba môn', scholarships: 'Học bổng đại học',
-      education: 'Học vấn', achievements: 'Thành tích học thuật', teaching: 'Kinh nghiệm giảng dạy',
-      volunteering: 'Tình nguyện và cộng đồng', projects: 'Dự án công nghệ', skills: 'Kỹ năng',
-      philosophy: 'Quan điểm giảng dạy', strengths: 'Thế mạnh giảng dạy đề xuất',
-      strengthsNote: 'Môn học và lịch dạy cụ thể được xác nhận khi tư vấn.',
-      cambridge: 'Kết quả Cambridge',
+      cambridge: 'Cambridge',
+      ielts: 'IELTS Overall', gpa: 'GPA trung bình THPT', gpaYears: 'Điểm trung bình từng năm', grade: 'Lớp', exam: 'Thi tốt nghiệp THPT quốc gia', total: 'Tổng ba môn',
+      scholarships: 'Học bổng đại học', education: 'Học vấn', achievements: 'Thành tích học thuật', teaching: 'Kinh nghiệm giảng dạy',
+      volunteering: 'Tình nguyện và cộng đồng', projects: 'Dự án công nghệ', skills: 'Kỹ năng', philosophy: 'Quan điểm giảng dạy',
+      strengths: 'Có thể dạy', strengthsNote: 'Môn học và lịch dạy cụ thể được xác nhận khi trao đổi.',
     },
-    dat: {
-      name: 'Nguyễn Tấn Đạt',
-      shortName: 'Tấn Đạt',
-      role: 'Co-founder | STEM & Academic Mentor',
-      born: 'Sinh năm 2008',
-      summary: 'Cựu học sinh Vinschool Central Park, mạnh về Toán, Vật lý và lập trình. Đã trực tiếp dạy kèm 1 kèm 1 cả online lẫn trực tiếp.',
-      facts: ['IELTS 7.0', '2 học bổng 100%, 1 học bổng 75%', '26.25/30 ba môn Toán, Lý, Tin', 'Thành viên RAISE Lab'],
-      education: [
-        { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Khoa học Máy tính – Trí tuệ Nhân tạo' },
-        { title: 'RAISE Lab – Responsible AI & Software Engineering Lab', text: 'Thành viên nhóm nghiên cứu của TS. Lê Xuân Bách' },
-        { title: 'THPT Vinschool Central Park', text: '2023–2026' },
-        { title: 'Advanced Diploma in Software Engineering (ADSE), Aptech', text: 'Hoàn thành chương trình đào tạo lập trình viên quốc tế và đồ án tốt nghiệp' },
-      ] as TextItem[],
-      achievements: [
-        'IELTS Academic Overall 7.0',
-        'Giải Ba kỳ thi học sinh giỏi Ngữ văn cấp Quận, năm 2023',
-        'Thành viên đội tuyển học sinh giỏi Tin học Vinschool Central Park',
-        'Tham gia các kỳ thi học sinh giỏi Tin học cấp Thành phố và cấp Cụm',
-      ],
-      volunteering: [
-        { title: 'Tháng 6/2024, Bình Thuận', text: 'Tham gia giảng dạy tình nguyện cho trẻ em vùng đồng bào dân tộc thiểu số.' },
-        { title: 'Tháng 8/2025, Bảo Lộc, Lâm Đồng', text: 'Tham gia giảng dạy, hỗ trợ giáo dục và tổ chức sinh hoạt hè cho trẻ em.' },
-      ] as TextItem[],
-      projects: [
-        { title: 'Automotive Platform', text: 'Đồ án tốt nghiệp chương trình ADSE tại Aptech, phát triển hệ thống phân phối và thương mại điện tử ô tô.' },
-        { title: 'HanoiWaterWatch', text: 'Hệ thống IoT kết hợp ứng dụng di động nhằm giám sát ô nhiễm nguồn nước thông qua mạng lưới cảm biến.' },
-      ] as TextItem[],
-      skills: ['Python', 'C/C++', 'Java', 'Thuật toán', 'Tư duy logic', 'Kỹ thuật phần mềm', 'Khoa học máy tính', 'Trí tuệ nhân tạo'],
-      strengths: ['Toán học', 'Vật lý', 'Tin học', 'Lập trình', 'Tư duy logic', 'Cố vấn học tập', 'Củng cố nền tảng', 'Chương trình Bộ GD&ĐT'],
-      philosophy: [
-        'Tôi tin rằng học sinh có thể tiến bộ khi được tiếp cận kiến thức theo đúng phương pháp và tốc độ phù hợp với bản thân.',
-        'Thay vì chỉ hướng dẫn cách ghi nhớ công thức hoặc hoàn thành bài tập, tôi tập trung giúp học sinh hiểu bản chất vấn đề, xây dựng tư duy logic, nhận diện lỗ hổng kiến thức và từng bước phát triển khả năng giải quyết vấn đề độc lập.',
-      ],
-    },
-    nguyen: {
-      name: 'Huỳnh Lâm Nguyên',
-      shortName: 'Lâm Nguyên',
-      role: 'Co-founder | Cambridge & Academic Mentor',
-      born: '',
-      summary: 'Mười hai năm tại VAS với chương trình Việt Nam kết hợp Cambridge. Mạnh về Toán, Hóa học, Tiếng Anh và giao tiếp học thuật.',
-      facts: ['IELTS 7.5', 'IGCSE 5 A*, A-Level 1 A* và 2 A', '27.4/30 ba môn Toán, Hóa, Anh', 'Diễn giả TEDxUIT HCM 2026'],
-      education: [
-        { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Khoa học Máy tính – Trí tuệ Nhân tạo, 2024–2028. GPA 3.3/4.0' },
-        { title: 'Vietnam Australia International School (VAS)', text: '2012–2024. Hoàn thành chương trình giáo dục phổ thông Việt Nam kết hợp chương trình quốc tế Cambridge' },
-      ] as TextItem[],
-      achievements: [
-        'IELTS Overall 7.5',
-        'Diễn giả TEDxUIT HCM 2026',
-        'Kinh nghiệm tổ chức sự kiện',
-        'Kinh nghiệm tham gia các dự án từ thiện và hoạt động cộng đồng',
-      ],
-      volunteering: [] as TextItem[],
-      projects: [] as TextItem[],
-      skills: ['Giao tiếp học thuật', 'Nói trước công chúng', 'Tư duy phản biện', 'Giải quyết vấn đề', 'Lập kế hoạch học tập cá nhân', 'Công nghệ giáo dục', 'Zoom', 'Google Meet', 'Notion'],
-      strengths: ['Cambridge Mathematics', 'Hóa học', 'Tiếng Anh', 'Sinh học', 'Business', 'Computer Science', 'Cambridge IGCSE', 'Cambridge AS & A-Level', 'Cố vấn học tập quốc tế'],
-      philosophy: [
-        'Tôi mong muốn kết hợp nền tảng kiến thức từ chương trình giáo dục Việt Nam và Cambridge cùng tư duy logic, khả năng giao tiếp và truyền đạt để giúp học sinh hiểu sâu vấn đề, nâng cao kết quả học tập và phát triển khả năng tự học.',
-        'Mỗi học sinh không chỉ cần một người giải thích kiến thức, mà còn cần một người đồng hành có thể lắng nghe, thấu hiểu và giúp các em tìm ra phương pháp học phù hợp.',
-      ],
-    },
-  },
-
-  programs: {
-    title: 'Chương trình học theo đúng con đường của mỗi em',
-    intro: 'Kế hoạch học tập phụ thuộc vào năng lực hiện tại và mục tiêu của từng học sinh. Chọn một chương trình để xem chúng tôi có thể hỗ trợ những gì.',
-    note: 'Môn học thực tế tùy thuộc vào buổi tư vấn, năng lực chuyên môn của gia sư và lịch dạy. D&N Academy không phải đơn vị được Cambridge công nhận hay ủy quyền.',
-    subjectsLabel: 'Môn học có thể hỗ trợ',
-    cta: 'Tư vấn chương trình này',
-    items: [
-      {
-        curriculum: 'moet' as Curriculum, name: 'Chương trình Bộ GD&ĐT', audience: 'Tiểu học, Trung học cơ sở, Trung học phổ thông',
-        text: 'Bám sát chương trình trên lớp, đồng thời lấp những lỗ hổng khiến học sinh càng lên lớp cao càng hụt hơi.',
-        points: ['Củng cố kiến thức nền tảng', 'Hỗ trợ học sinh mất gốc', 'Bám sát chương trình trên lớp', 'Nâng cao năng lực học tập', 'Ôn tập kiểm tra định kỳ', 'Phát triển tư duy logic', 'Hướng dẫn phương pháp tự học', 'Chuẩn bị cho các kỳ thi phù hợp'],
-        subjects: [] as string[],
+    list: {
+      dat: {
+        name: 'Nguyễn Tấn Đạt',
+        shortName: 'Tấn Đạt',
+        role: 'Co-founder | STEM & Academic Mentor',
+        born: 'Sinh năm 2008',
+        summary: 'Cựu học sinh Vinschool Central Park, mạnh về Toán, Vật lý và lập trình. Đã trực tiếp dạy kèm 1 kèm 1 cả online lẫn trực tiếp.',
+        education: [
+          { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Khoa học Máy tính – Trí tuệ Nhân tạo' },
+          { title: 'RAISE Lab – Responsible AI & Software Engineering Lab', text: 'Thành viên nhóm nghiên cứu của TS. Lê Xuân Bách' },
+          { title: 'THPT Vinschool Central Park', text: '2023–2026' },
+          { title: 'Advanced Diploma in Software Engineering (ADSE), Aptech', text: 'Hoàn thành chương trình đào tạo lập trình viên quốc tế và đồ án tốt nghiệp' },
+        ],
+        achievements: [
+          'IELTS Academic Overall 7.0',
+          'Giải Ba kỳ thi học sinh giỏi Ngữ văn cấp Quận, năm 2023',
+          'Thành viên đội tuyển học sinh giỏi Tin học Vinschool Central Park',
+          'Tham gia các kỳ thi học sinh giỏi Tin học cấp Thành phố và cấp Cụm',
+        ],
+        volunteering: [
+          { title: 'Tháng 6/2024, Bình Thuận', text: 'Tham gia giảng dạy tình nguyện cho trẻ em vùng đồng bào dân tộc thiểu số.' },
+          { title: 'Tháng 8/2025, Bảo Lộc, Lâm Đồng', text: 'Tham gia giảng dạy, hỗ trợ giáo dục và tổ chức sinh hoạt hè cho trẻ em.' },
+        ],
+        projects: [
+          { title: 'Automotive Platform', text: 'Đồ án tốt nghiệp chương trình ADSE tại Aptech, phát triển hệ thống phân phối và thương mại điện tử ô tô.' },
+          { title: 'HanoiWaterWatch', text: 'Hệ thống IoT kết hợp ứng dụng di động nhằm giám sát ô nhiễm nguồn nước thông qua mạng lưới cảm biến.' },
+        ],
+        skills: ['Python', 'C/C++', 'Java', 'Thuật toán', 'Tư duy logic', 'Kỹ thuật phần mềm', 'Khoa học máy tính', 'Trí tuệ nhân tạo'],
+        strengths: ['Toán học', 'Vật lý', 'Tin học', 'Lập trình', 'Tư duy logic', 'Cố vấn học tập', 'Củng cố nền tảng', 'Chương trình Bộ GD&ĐT'],
+        philosophy: [
+          'Tôi tin rằng học sinh có thể tiến bộ khi được tiếp cận kiến thức theo đúng phương pháp và tốc độ phù hợp với bản thân.',
+          'Thay vì chỉ hướng dẫn cách ghi nhớ công thức hoặc hoàn thành bài tập, tôi tập trung giúp học sinh hiểu bản chất vấn đề, xây dựng tư duy logic, nhận diện lỗ hổng kiến thức và từng bước phát triển khả năng giải quyết vấn đề độc lập.',
+        ],
+        teaches: {
+          math: 'Bộ GD&ĐT, lớp 1 đến 12', physics: 'Bộ GD&ĐT, THCS và THPT', 'computer-science': 'Bộ GD&ĐT, THCS và THPT',
+          programming: 'Python, C/C++, Java', logic: 'Tiểu học và THCS',
+        },
+        cases: [
+          { subject: 'Toán lớp 7', format: '1 kèm 1, trực tiếp', duration: '6 tháng', before: '6.0+', after: '9.0+', text: 'Tập trung củng cố kiến thức nền, xây dựng lộ trình ôn tập và rèn luyện tư duy giải toán theo từng mức độ.' },
+          { subject: 'Vật lý lớp 9', format: '1 kèm 1, online', duration: '3 tháng', before: '7.0', after: '9.0+', text: 'Hệ thống hóa kiến thức, giúp học sinh hiểu bản chất công thức và hình thành phương pháp giải bài phù hợp.' },
+        ],
       },
-      {
-        curriculum: 'bilingual' as Curriculum, name: 'Song ngữ và tích hợp', audience: 'Học sinh học song song tiếng Việt và tiếng Anh',
-        text: 'Nhiều em hiểu bài bằng tiếng Việt nhưng mất điểm vì đọc đề hoặc trình bày bằng tiếng Anh. Chúng tôi giúp nối hai phần kiến thức đó lại.',
-        points: ['Tiếp cận kiến thức bằng cả tiếng Việt và tiếng Anh', 'Phát triển vốn từ học thuật', 'Nâng cao khả năng đọc hiểu đề bài', 'Rèn luyện phương pháp trình bày lời giải', 'Kết nối kiến thức giữa các chương trình', 'Thích nghi với môi trường học tập song ngữ'],
-        subjects: [] as string[],
+      nguyen: {
+        name: 'Huỳnh Lâm Nguyên',
+        shortName: 'Lâm Nguyên',
+        role: 'Co-founder | Cambridge & Academic Mentor',
+        born: '',
+        summary: 'Mười hai năm tại VAS với chương trình Việt Nam kết hợp Cambridge. Mạnh về Toán, Hóa học, Tiếng Anh và giao tiếp học thuật.',
+        education: [
+          { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Khoa học Máy tính – Trí tuệ Nhân tạo, 2024–2028. GPA 3.3/4.0' },
+          { title: 'Vietnam Australia International School (VAS)', text: '2012–2024. Hoàn thành chương trình giáo dục phổ thông Việt Nam kết hợp chương trình quốc tế Cambridge' },
+        ],
+        achievements: [
+          'IELTS Overall 7.5',
+          'Diễn giả TEDxUIT HCM 2026',
+          'Kinh nghiệm tổ chức sự kiện',
+          'Kinh nghiệm tham gia các dự án từ thiện và hoạt động cộng đồng',
+        ],
+        volunteering: [],
+        projects: [],
+        skills: ['Giao tiếp học thuật', 'Nói trước công chúng', 'Tư duy phản biện', 'Giải quyết vấn đề', 'Lập kế hoạch học tập cá nhân', 'Công nghệ giáo dục', 'Zoom', 'Google Meet', 'Notion'],
+        strengths: ['Cambridge Mathematics', 'Hóa học', 'Tiếng Anh', 'Sinh học', 'Business', 'Computer Science', 'Cambridge IGCSE', 'Cambridge AS & A-Level', 'Cố vấn học tập quốc tế'],
+        philosophy: [
+          'Tôi mong muốn kết hợp nền tảng kiến thức từ chương trình giáo dục Việt Nam và Cambridge cùng tư duy logic, khả năng giao tiếp và truyền đạt để giúp học sinh hiểu sâu vấn đề, nâng cao kết quả học tập và phát triển khả năng tự học.',
+          'Mỗi học sinh không chỉ cần một người giải thích kiến thức, mà còn cần một người đồng hành có thể lắng nghe, thấu hiểu và giúp các em tìm ra phương pháp học phù hợp.',
+        ],
+        teaches: {
+          math: 'Song ngữ, Cambridge Primary đến A-Level', chemistry: 'Bộ GD&ĐT, song ngữ, IGCSE, A-Level', english: 'Bộ GD&ĐT, song ngữ, IGCSE',
+          biology: 'IGCSE', 'computer-science': 'IGCSE', business: 'A-Level',
+        },
+        cases: [],
       },
-      {
-        curriculum: 'cambridge-primary' as Curriculum, name: 'Cambridge Primary', audience: 'Học sinh tiểu học',
-        text: 'Những năm đầu quyết định cảm giác của trẻ với việc học. Ưu tiên ở đây là sự tò mò và thói quen tốt.',
-        points: ['Xây dựng kiến thức nền tảng về Toán và Khoa học', 'Phát triển tư duy khám phá', 'Làm quen với thuật ngữ học thuật tiếng Anh', 'Phát triển khả năng giải quyết vấn đề', 'Xây dựng thói quen học tập tích cực'],
-        subjects: [] as string[],
-      },
-      {
-        curriculum: 'cambridge-lower-secondary' as Curriculum, name: 'Cambridge Lower Secondary', audience: 'Học sinh trung học cơ sở',
-        text: 'Giai đoạn bản lề trước IGCSE, khi kiến thức bắt đầu tách thành từng môn và đòi hỏi lập luận chặt chẽ hơn.',
-        points: ['Hệ thống hóa kiến thức', 'Củng cố tư duy logic', 'Phát triển khả năng phân tích', 'Rèn luyện kỹ năng học thuật bằng tiếng Anh', 'Chuẩn bị nền tảng cho IGCSE'],
-        subjects: [] as string[],
-      },
-      {
-        curriculum: 'igcse' as Curriculum, name: 'Cambridge IGCSE', audience: 'Học sinh chuẩn bị kỳ thi IGCSE',
-        text: 'Đi từ syllabus đến từng chủ đề, rồi đến past paper, để học sinh biết mình đang được chấm theo tiêu chí nào.',
-        points: ['Hiểu syllabus', 'Ôn tập theo chủ đề', 'Nắm chắc khái niệm cốt lõi', 'Luyện past paper', 'Kỹ thuật làm bài thi', 'Khả năng học tập độc lập', 'Kế hoạch ôn thi cá nhân'],
-        subjects: ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science', 'Hỗ trợ Tiếng Anh'],
-      },
-      {
-        curriculum: 'a-level' as Curriculum, name: 'Cambridge AS & A-Level', audience: 'Học sinh chuẩn bị kỳ thi AS & A-Level',
-        text: 'Khối lượng lớn và chiều sâu khác hẳn IGCSE. Trọng tâm là lập luận học thuật và quản lý thời gian.',
-        points: ['Hiểu các khái niệm nâng cao', 'Ôn tập theo syllabus', 'Chuẩn bị cho kỳ thi', 'Luyện past paper', 'Lập luận học thuật', 'Quản lý thời gian', 'Kế hoạch học tập cá nhân'],
-        subjects: ['Mathematics', 'Chemistry', 'Business', 'Môn khác, nếu gia sư đủ chuyên môn'],
-      },
-    ],
-  },
-
-  explorer: {
-    title: 'Tìm môn học phù hợp',
-    intro: 'Lọc theo chương trình, cấp học và gia sư. Khi bấm đăng ký, môn học và chương trình sẽ được điền sẵn vào biểu mẫu.',
-    filters: { curriculum: 'Chương trình', level: 'Cấp học', subject: 'Môn học', tutor: 'Gia sư', mode: 'Hình thức học' },
-    all: 'Tất cả',
-    modeNote: 'Lớp online và trực tiếp đều được sắp xếp theo nhu cầu; học trực tiếp tùy khu vực và lịch dạy.',
-    levels: { primary: 'Tiểu học', lower: 'THCS', upper: 'THPT' } satisfies Record<Level, string>,
-    count: 'môn học phù hợp',
-    empty: 'Chưa có môn học nào khớp với lựa chọn này. Hãy bỏ bớt một bộ lọc, hoặc gửi yêu cầu để chúng tôi tư vấn trực tiếp.',
-    reset: 'Xóa bộ lọc',
-    objectives: 'Mục tiêu học tập',
-    approach: 'Cách tiếp cận',
-    columns: { curriculum: 'Chương trình', levels: 'Cấp học', tutor: 'Gia sư đề xuất' },
-    tutorAdvise: 'Xác nhận khi tư vấn',
-    cta: 'Đăng ký',
-    subjects: {
-      math: { objectives: 'Nắm vững nền tảng số học, đại số và hình học; biết chọn cách giải và kiểm tra kết quả.', approach: 'Bắt đầu từ chỗ học sinh còn vướng, giải thích vì sao công thức đúng, rồi tăng dần độ khó.' },
-      physics: { objectives: 'Hiểu hiện tượng trước khi dùng công thức; phân tích đề và lập được mô hình bài toán.', approach: 'Hệ thống hóa công thức theo ý nghĩa vật lý, vẽ hình và luyện theo từng dạng bài.' },
-      chemistry: { objectives: 'Hiểu cấu tạo chất, phản ứng và tính toán hóa học; trình bày câu trả lời đúng trọng tâm.', approach: 'Liên kết lý thuyết với cơ chế phản ứng, sau đó luyện câu hỏi theo chủ đề.' },
-      biology: { objectives: 'Nắm quá trình sinh học và dùng đúng thuật ngữ khi giải thích.', approach: 'Dùng sơ đồ để nối các quá trình, luyện cách trả lời câu hỏi mô tả và giải thích.' },
-      english: { objectives: 'Đọc hiểu đề bài, mở rộng vốn từ học thuật và diễn đạt mạch lạc.', approach: 'Học từ vựng trong ngữ cảnh môn học, viết ngắn thường xuyên và sửa lỗi cụ thể.' },
-      'computer-science': { objectives: 'Hiểu cách máy tính biểu diễn, xử lý dữ liệu và cách một thuật toán hoạt động.', approach: 'Đi từ ví dụ nhỏ đến mã giả, rồi chạy thử và tự tìm lỗi.' },
-      programming: { objectives: 'Viết được chương trình hoàn chỉnh bằng Python, C/C++ hoặc Java theo trình độ.', approach: 'Học qua sản phẩm nhỏ, đọc hiểu mã nguồn và rèn thói quen gỡ lỗi.' },
-      business: { objectives: 'Hiểu khái niệm kinh doanh cốt lõi và áp dụng vào tình huống thực tế.', approach: 'Phân tích case study, luyện cách lập luận và đánh giá theo syllabus.' },
-      logic: { objectives: 'Biết chia nhỏ vấn đề, nhận ra quy luật và giải thích suy nghĩ của mình.', approach: 'Câu đố và bài toán mở, khuyến khích nhiều cách giải cho cùng một câu hỏi.' },
-    } satisfies Record<SubjectKey, { objectives: string; approach: string }>,
-  },
-
-  why: {
-    title: 'Khác biệt đến từ cách chúng tôi đồng hành.',
-    items: [
-      { title: 'Am hiểu môi trường giáo dục Vinschool', text: 'Kinh nghiệm học tập thực tế tại Vinschool giúp đội ngũ thấu hiểu hơn môi trường học tập, áp lực kiểm tra và những khó khăn mà học sinh có thể gặp phải.' },
-      { title: 'Nền tảng giáo dục quốc tế', text: 'Sự kết hợp giữa Vinschool, VAS, Cambridge và đào tạo công nghệ quốc tế mang đến góc nhìn đa dạng về phương pháp học tập.' },
-      { title: 'Cá nhân hóa cho từng học sinh', text: 'Không phải học sinh nào cũng có cùng năng lực, tốc độ tiếp thu và mục tiêu. Lộ trình được xây dựng cho từng cá nhân thay vì một giáo án cố định.' },
-      { title: 'Học hiểu bản chất', text: 'Thay vì chỉ học thuộc công thức, học sinh được khuyến khích tìm hiểu lý do, cơ chế và bản chất của vấn đề.' },
-      { title: 'Phát triển khả năng tự học', text: 'Mục tiêu lâu dài là giúp học sinh từng bước tự tin học tập và giải quyết vấn đề mà không phụ thuộc hoàn toàn vào gia sư.' },
-      { title: 'Đồng hành gần gũi', text: 'Một môi trường học tập cởi mở, nơi học sinh có thể thoải mái đặt câu hỏi, chia sẻ khó khăn và học hỏi từ những sai sót.' },
-      { title: 'Kết nối với phụ huynh', text: 'Trao đổi về quá trình học tập, những nội dung cần cải thiện và định hướng tiếp theo để phụ huynh hiểu rõ hơn về hành trình học tập của con.' },
-    ] as TextItem[],
-  },
-
-  method: {
-    title: 'Không chỉ dạy kiến thức. Chúng tôi hướng dẫn cách học.',
-    intro: 'Năm bước này lặp lại trong suốt quá trình học. Sau mỗi vòng, học sinh cần gia sư ít hơn một chút.',
-    imageAlt: 'Một người đang viết ghi chú bên bàn học',
-    steps: [
-      { title: 'Understand – Thấu hiểu', text: 'Tìm hiểu nền tảng kiến thức, khó khăn, thói quen học tập và mục tiêu của học sinh.' },
-      { title: 'Personalize – Cá nhân hóa', text: 'Xây dựng lộ trình, phương pháp và nội dung học tập phù hợp.' },
-      { title: 'Practice – Thực hành', text: 'Kết hợp giải thích kiến thức với bài tập, ví dụ thực tế và hoạt động rèn luyện tư duy.' },
-      { title: 'Reflect – Nhìn lại', text: 'Cùng học sinh phân tích lỗi sai, xác định những nội dung chưa vững và điều chỉnh cách tiếp cận.' },
-      { title: 'Grow – Trưởng thành', text: 'Theo dõi sự tiến bộ và từng bước xây dựng khả năng học tập độc lập.' },
-    ] as TextItem[],
-  },
-  journey: {
-    title: 'Từ lời nhắn đầu tiên đến khi con tự học vững',
-    steps: [
-      { title: 'Đăng ký tư vấn', text: 'Phụ huynh hoặc học sinh để lại thông tin và nhu cầu học tập trên website.' },
-      { title: 'Trao đổi và đánh giá ban đầu', text: 'Tìm hiểu chương trình, năng lực hiện tại, khó khăn và mục tiêu học tập.' },
-      { title: 'Kết nối gia sư phù hợp', text: 'Đề xuất gia sư dựa trên môn học, chương trình và nhu cầu của học sinh.' },
-      { title: 'Xây dựng lộ trình cá nhân hóa', text: 'Thống nhất mục tiêu, nội dung, hình thức học và lịch học.' },
-      { title: 'Bắt đầu hành trình học tập', text: 'Kết hợp giảng dạy, thực hành, giải đáp thắc mắc và phát triển tư duy.' },
-      { title: 'Theo dõi và điều chỉnh', text: 'Đánh giá sự tiến bộ, trao đổi với phụ huynh và điều chỉnh phương pháp khi cần thiết.' },
-    ] as TextItem[],
+    } as Record<PersonKey, PersonText>,
   },
 
   results: {
-    title: 'Sự tiến bộ được thể hiện bằng kết quả thực tế.',
     before: 'Ban đầu', after: 'Sau khi học', scale: 'Thang điểm 10',
     tutorLabel: 'Gia sư', formatLabel: 'Hình thức', durationLabel: 'Thời gian', focusLabel: 'Trọng tâm',
     disclaimer: 'Những kết quả trên là các trường hợp học sinh từng được gia sư hướng dẫn. Kết quả của mỗi học sinh phụ thuộc vào nhiều yếu tố và không phải cam kết điểm số cho tất cả học sinh.',
-    cases: [
-      { subject: 'Toán lớp 7', format: '1 kèm 1, trực tiếp', duration: '6 tháng', before: '6.0+', after: '9.0+', text: 'Tập trung củng cố kiến thức nền, xây dựng lộ trình ôn tập và rèn luyện tư duy giải toán theo từng mức độ.' },
-      { subject: 'Vật lý lớp 9', format: '1 kèm 1, online', duration: '3 tháng', before: '7.0', after: '9.0+', text: 'Hệ thống hóa kiến thức, giúp học sinh hiểu bản chất công thức và hình thành phương pháp giải bài phù hợp.' },
-    ],
-    imageAlt: 'Học sinh đeo tai nghe học trực tuyến và ghi chép bên máy tính',
-  },
-
-  community: {
-    title: 'Gần hơn với cộng đồng Vinschool và Vinhomes.',
-    paragraphs: [
-      'D&N Academy ưu tiên đồng hành cùng học sinh và phụ huynh thuộc cộng đồng Vinschool – Vinhomes.',
-      'Với nền tảng học tập tại Vinschool, VAS và chương trình Cambridge, chúng tôi mong muốn mang đến một phương pháp hỗ trợ học tập gần gũi, linh hoạt và phù hợp với nhu cầu của từng gia đình.',
-    ],
-    areasTitle: 'Khu vực có thể sắp xếp',
-    areas: ['Vinhomes Central Park', 'Vinhomes Golden River', 'Vinhomes Grand Park', 'Các cộng đồng học sinh Vinschool', 'Các trường song ngữ và quốc tế tại TP.HCM', 'Khu vực khác tùy khả năng sắp xếp', 'Học trực tuyến cho học sinh ngoài khu vực'],
-    note: 'Lịch học trực tiếp phụ thuộc vào địa điểm và thời gian của gia sư. D&N Academy không có văn phòng hay chi nhánh tại các khu đô thị này.',
-    imageAlt: 'Tòa Landmark 81 và các tòa nhà ven sông Sài Gòn nhìn từ phía Thủ Đức',
   },
 
   faq: {
-    title: 'Câu hỏi thường gặp',
-    more: 'Xem tất cả câu hỏi',
-    items: [
-      { title: 'D&N Academy nhận học sinh những khối lớp nào?', text: 'Chúng tôi tiếp nhận yêu cầu từ lớp 1 đến lớp 12, gồm chương trình Bộ GD&ĐT, song ngữ và Cambridge. Khối lớp và môn học cụ thể được xác nhận trong buổi tư vấn, để chắc chắn gia sư có chuyên môn phù hợp với nhu cầu của học sinh.' },
-      { title: 'D&N Academy có nhận học sinh Vinschool không?', text: 'Có. Học sinh Vinschool là nhóm chúng tôi ưu tiên đồng hành. Nguyễn Tấn Đạt từng học tại THPT Vinschool Central Park nên hiểu nhịp học và áp lực kiểm tra của các em. D&N Academy là đội ngũ độc lập, không trực thuộc Vinschool.' },
-      { title: 'Có nhận học sinh sống tại Vinhomes không?', text: 'Có. Chúng tôi ưu tiên các gia đình tại Vinhomes Central Park, Golden River và Grand Park. Việc học trực tiếp tùy thuộc vào vị trí và lịch của gia sư. Nếu chưa sắp xếp được, học sinh có thể học online.' },
-      { title: 'Có hỗ trợ chương trình Cambridge Primary và Lower Secondary không?', text: 'Có. Ở hai cấp này, chúng tôi tập trung vào nền tảng Toán, thuật ngữ học thuật tiếng Anh và thói quen học tập, để học sinh sẵn sàng cho IGCSE. Nội dung cụ thể sẽ được trao đổi theo chương trình ở trường của con.' },
-      { title: 'Có hỗ trợ Cambridge IGCSE và A-Level không?', text: 'Có. Huỳnh Lâm Nguyên từng đạt 5 A* ở IGCSE, 1 A* và 2 A ở A-Level. Việc nhận môn nào phụ thuộc vào chuyên môn gia sư, hội đồng thi, mã syllabus và thời gian còn lại trước kỳ thi. Phụ huynh hãy cho chúng tôi biết những thông tin này khi đăng ký.' },
-      { title: 'Học sinh mất gốc có thể đăng ký không?', text: 'Hoàn toàn có thể. Buổi trao đổi đầu tiên giúp xác định em đang hụt từ phần nào. Lộ trình sẽ quay lại đúng phần đó trước khi theo kịp chương trình trên lớp, nên giai đoạn đầu có thể cần kiên nhẫn hơn.' },
-      { title: 'Có thể lựa chọn gia sư không?', text: 'Có. Trong biểu mẫu đăng ký, phụ huynh và học sinh có thể chọn Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên hoặc nhờ tư vấn. Nếu môn học hợp với người còn lại hơn, chúng tôi sẽ nói rõ lý do để gia đình quyết định.' },
-      { title: 'D&N Academy có nhận dạy online không?', text: 'Có. Lớp online phù hợp với học sinh ở xa hoặc cần lịch linh hoạt. Một trong hai trường hợp ở trang Kết quả học tập là học sinh Vật lý lớp 9 học hoàn toàn online.' },
-      { title: 'Học phí được tính như thế nào?', text: 'Học phí được trao đổi riêng sau khi hiểu nhu cầu, vì còn tùy môn học, chương trình, khối lớp, hình thức và số buổi mỗi tuần. Chúng tôi thông báo rõ ràng để gia đình cân nhắc trước khi bắt đầu.' },
-      { title: 'Phụ huynh có thể theo dõi tiến độ của học sinh không?', text: 'Có. Gia sư trao đổi với phụ huynh về nội dung đã học, phần con còn yếu và hướng tiếp theo. Cách thức và tần suất trao đổi được thống nhất từ đầu theo mong muốn của gia đình.' },
-      { title: 'Quy trình đăng ký học diễn ra như thế nào?', text: 'Phụ huynh hoặc học sinh gửi biểu mẫu tư vấn. D&N Academy liên hệ để tìm hiểu nhu cầu, đề xuất gia sư, rồi cùng gia đình thống nhất mục tiêu, hình thức và lịch học trước buổi đầu tiên. Gửi biểu mẫu không có nghĩa là bắt buộc phải đăng ký học.' },
-      { title: 'D&N Academy có cam kết điểm số không?', text: 'Không. Điểm số phụ thuộc vào nền tảng, thời gian, sự nỗ lực của học sinh và đề thi, nên một lời cam kết sẽ thiếu trung thực. Điều chúng tôi có thể làm là dạy đúng phần con cần, theo sát quá trình và nói thật về tiến độ.' },
-    ] as TextItem[],
+    title: 'Hỏi đáp',
+    text: 'Những điều phụ huynh và học sinh thường muốn biết trước khi bắt đầu.',
+    groups: [
+      {
+        title: 'Lớp, môn và chương trình',
+        items: [
+          { title: 'D&N Academy nhận học sinh những khối lớp nào?', text: 'Chúng tôi tiếp nhận yêu cầu từ lớp 1 đến lớp 12, gồm chương trình Bộ GD&ĐT, song ngữ và Cambridge. Khối lớp và môn học cụ thể được xác nhận khi trao đổi, để chắc chắn gia sư có chuyên môn phù hợp với nhu cầu của học sinh.' },
+          { title: 'Gia sư dạy những môn nào?', text: 'Toán, Vật lý, Hóa học, Sinh học, Tiếng Anh, Tin học, lập trình, Business và tư duy logic, theo chương trình Bộ GD&ĐT, song ngữ hoặc Cambridge. Mỗi người chỉ nhận những môn đúng chuyên môn của mình, nên môn học cụ thể được xác nhận khi trao đổi, tùy cả vào lịch dạy.' },
+          { title: 'D&N Academy có nhận học sinh Vinschool không?', text: 'Có. Học sinh Vinschool là nhóm chúng tôi ưu tiên đồng hành. Nguyễn Tấn Đạt từng học tại THPT Vinschool Central Park nên hiểu nhịp học và áp lực kiểm tra của các em. D&N Academy là đội ngũ độc lập, không trực thuộc Vinschool.' },
+          { title: 'Nhận lớp ở những khu vực nào?', text: 'Vinhomes Central Park, Vinhomes Golden River và các khu vực lân cận gồm Quận 1, Quận 2, Quận 4 và Bình Thạnh. Hiện chúng tôi chưa nhận lớp ngoài những khu vực này. Lịch cụ thể tùy vị trí và thời gian của gia sư.' },
+          { title: 'Có hỗ trợ chương trình Cambridge Primary và Lower Secondary không?', text: 'Có. Ở hai cấp này, chúng tôi tập trung vào nền tảng Toán, thuật ngữ học thuật tiếng Anh và thói quen học tập, để học sinh sẵn sàng cho IGCSE. Nội dung cụ thể sẽ được trao đổi theo chương trình ở trường của con.' },
+          { title: 'Có hỗ trợ Cambridge IGCSE và A-Level không?', text: 'Có. Huỳnh Lâm Nguyên từng đạt 5 A* ở IGCSE, 1 A* và 2 A ở A-Level. Việc nhận môn nào phụ thuộc vào chuyên môn gia sư, hội đồng thi, mã syllabus và thời gian còn lại trước kỳ thi. Phụ huynh hãy cho chúng tôi biết những thông tin này khi đăng ký.' },
+          { title: 'Học sinh mất gốc có thể đăng ký không?', text: 'Hoàn toàn có thể. Buổi trao đổi đầu tiên giúp xác định em đang hụt từ phần nào. Lộ trình sẽ quay lại đúng phần đó trước khi theo kịp chương trình trên lớp, nên giai đoạn đầu có thể cần kiên nhẫn hơn.' },
+        ],
+      },
+      {
+        title: 'Cách học và gia sư',
+        items: [
+          { title: 'Một quá trình học diễn ra ra sao?', text: 'Gia sư tìm hiểu nền tảng và thói quen học của em, lập lộ trình riêng, rồi vừa giảng vừa luyện. Sau mỗi giai đoạn, hai bên nhìn lại lỗi sai để điều chỉnh. Mục tiêu là em tự học được và cần gia sư ít dần.' },
+          { title: 'Có thể lựa chọn gia sư không?', text: 'Có. Trong biểu mẫu đăng ký, phụ huynh và học sinh có thể chọn Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên hoặc nhờ tư vấn. Nếu môn học hợp với người còn lại hơn, chúng tôi sẽ nói rõ lý do để gia đình quyết định.' },
+          { title: 'D&N Academy có nhận dạy online không?', text: 'Có. Học online phù hợp khi học sinh trong khu vực nhận lớp cần lịch linh hoạt hơn. Trong hồ sơ của Tấn Đạt có trường hợp học sinh Vật lý lớp 9 học hoàn toàn online.' },
+          { title: 'Phụ huynh có thể theo dõi tiến độ của học sinh không?', text: 'Có. Gia sư trao đổi với phụ huynh về nội dung đã học, phần con còn yếu và hướng tiếp theo. Cách thức và tần suất trao đổi được thống nhất từ đầu theo mong muốn của gia đình.' },
+          { title: 'D&N Academy có cam kết điểm số không?', text: 'Không. Điểm số phụ thuộc vào nền tảng, thời gian, sự nỗ lực của học sinh và đề thi, nên một lời cam kết sẽ thiếu trung thực. Điều chúng tôi có thể làm là dạy đúng phần con cần, theo sát quá trình và nói thật về tiến độ.' },
+        ],
+      },
+      {
+        title: 'Học phí và đăng ký',
+        items: [
+          { title: 'Đăng ký học thử như thế nào?', text: 'Phụ huynh hoặc học sinh bấm Đăng ký học thử và điền biểu mẫu. Đạt hoặc Nguyên liên hệ để tìm hiểu nhu cầu và hẹn buổi học thử. Sau buổi đó, gia đình thấy hợp thì hai bên mới thống nhất mục tiêu, lịch học và học phí. Gửi biểu mẫu không có nghĩa là bắt buộc phải học.' },
+          { title: 'Nên chuẩn bị gì trước buổi học thử?', text: 'Khối lớp, trường và chương trình đang học, môn cần hỗ trợ cùng điểm gần đây, khó khăn em hay gặp nhất, thời gian rảnh trong tuần và hình thức học mong muốn.' },
+          { title: 'Học phí được tính như thế nào?', text: 'Học phí được trao đổi riêng sau khi hiểu nhu cầu, vì còn tùy môn học, chương trình, khối lớp, hình thức và số buổi mỗi tuần. Chúng tôi thông báo rõ ràng để gia đình cân nhắc trước khi bắt đầu.' },
+        ],
+      },
+    ] as { title: string; items: TextItem[] }[],
   },
 
-  contact: {
-    title: 'Kết nối với D&N Academy.',
-    text: 'Mỗi học sinh đều có nhu cầu và mục tiêu học tập khác nhau. Hãy chia sẻ những mong muốn, khó khăn hoặc câu hỏi của bạn để chúng tôi có thể cùng tìm ra phương án phù hợp.',
-    cta: 'Mở biểu mẫu tư vấn',
-    prepareTitle: 'Thông tin giúp buổi tư vấn hiệu quả hơn',
-    prepare: ['Khối lớp, trường và chương trình đang học', 'Môn học cần hỗ trợ và điểm gần đây', 'Khó khăn con hay gặp nhất', 'Thời gian rảnh trong tuần và hình thức học mong muốn'],
-    direct: 'Liên hệ trực tiếp',
-    phone: 'Điện thoại', email: 'Email',
-    imageAlt: 'Một học sinh đi giữa hai kệ sách trong thư viện',
-  },
   final: {
-    title: 'Mỗi học sinh đều xứng đáng có một lộ trình học tập phù hợp với chính mình.',
-    text: 'Đừng để những khó khăn hiện tại trở thành giới hạn cho tương lai. Hãy cùng D&N Academy xây dựng nền tảng kiến thức, phát triển tư duy và từng bước chinh phục những mục tiêu mới.',
-    cta: 'Bắt đầu hành trình cùng D&N',
+    title: 'Học thử một buổi rồi quyết định.',
+    text: 'Đăng ký không có nghĩa là phải học tiếp.',
+    direct: 'Liên hệ trực tiếp', phone: 'Điện thoại', email: 'Email',
   },
   footer: {
     intro: 'Đội ngũ gia sư và cố vấn học tập cá nhân hóa cho học sinh chương trình Việt Nam, song ngữ và Cambridge.',
-    explore: 'Khám phá', programs: 'Chương trình', tutors: 'Gia sư', legal: 'Pháp lý',
     disclosure: 'D&N Academy là đội ngũ gia sư và cố vấn học tập độc lập, không phải đơn vị trực thuộc hoặc đại diện chính thức của Vinschool, Vinhomes, Cambridge hay Đại học Bách khoa TP.HCM.',
-    photos: 'Ảnh lớp học và thư viện là ảnh minh họa từ Unsplash, không phải học sinh của D&N Academy.',
   },
   notFound: { title: 'Không tìm thấy trang này', text: 'Đường dẫn có thể đã thay đổi hoặc không còn tồn tại.', back: 'Về trang chủ' },
 
   form: {
-    title: 'Bắt đầu hành trình học tập cùng D&N Academy.',
-    text: 'Hãy chia sẻ với chúng tôi về nhu cầu học tập của bạn. Đội ngũ D&N Academy sẽ liên hệ để trao đổi và đề xuất phương án phù hợp.',
+    title: 'Đăng ký học thử',
+    text: 'Cho chúng tôi biết em học lớp mấy và cần môn nào. Đạt hoặc Nguyên sẽ liên hệ lại để hẹn buổi học thử.',
     close: 'Đóng',
     requiredNote: 'Các mục có dấu * là bắt buộc.',
     labels: {
       registrant: 'Người đăng ký', name: 'Họ và tên người liên hệ', phone: 'Số điện thoại / Zalo', grade: 'Khối lớp',
       curriculum: 'Chương trình học', subjects: 'Môn học cần hỗ trợ', email: 'Email', school: 'Trường học',
-      area: 'Khu vực sinh sống', vinhomes: 'Khu đô thị Vinhomes (nếu có)', tutor: 'Gia sư mong muốn', mode: 'Hình thức học',
+      area: 'Khu vực học', tutor: 'Gia sư mong muốn', mode: 'Hình thức học',
       schedule: 'Khung giờ mong muốn', goals: 'Mục tiêu học tập', difficulty: 'Khó khăn hiện tại', note: 'Ghi chú bổ sung',
       isMinor: 'Em chưa đủ 18 tuổi', guardianName: 'Họ và tên phụ huynh hoặc người giám hộ',
       guardianPhone: 'Số điện thoại phụ huynh', guardianPermission: 'Phụ huynh đã đồng ý cho em cung cấp thông tin liên hệ này.',
     },
     guardianNote: 'Với học sinh dưới 18 tuổi, chúng tôi cần liên hệ được với phụ huynh hoặc người giám hộ.',
-    more: 'Thêm thông tin để được tư vấn sát hơn (không bắt buộc)',
+    more: 'Thêm thông tin để buổi học thử sát hơn (không bắt buộc)',
     choose: 'Chọn',
+    otherArea: 'Gần các khu vực trên',
     placeholders: { phone: '09xx xxx xxx', schedule: 'Ví dụ: tối thứ 3, thứ 5 sau 19:00', difficulty: 'Ví dụ: hiểu bài trên lớp nhưng làm đề hay sai' },
     options: {
       registrant: registrantLabels as Record<Registrant, string>,
@@ -402,11 +268,11 @@ export const vi = {
     },
     grade: { prefix: 'Lớp', other: 'Khác' },
     consent: ['Tôi đồng ý để D&N Academy sử dụng thông tin trên nhằm liên hệ và tư vấn, theo', 'Chính sách bảo mật'],
-    submit: 'Gửi yêu cầu tư vấn',
+    submit: 'Đăng ký học thử',
     sending: 'Đang gửi…',
     honeypot: 'Để trống ô này',
-    successTitle: 'Cảm ơn bạn đã quan tâm đến D&N Academy!',
-    successText: 'Thông tin đăng ký của bạn đã được tiếp nhận. Đội ngũ D&N Academy sẽ liên hệ để trao đổi về nhu cầu và lộ trình học tập phù hợp.',
+    successTitle: 'Cảm ơn bạn đã đăng ký học thử!',
+    successText: 'Thông tin của bạn đã được lưu. Đạt hoặc Nguyên sẽ liên hệ lại để hẹn buổi học thử.',
     fieldErrors: {
       required: 'Vui lòng điền mục này.', phone: 'Số điện thoại chưa đúng. Ví dụ: 0901 234 567.', email: 'Email chưa đúng định dạng.',
       long: 'Nội dung quá dài.', invalid: 'Lựa chọn không hợp lệ.',
@@ -421,16 +287,16 @@ export const vi = {
   },
 
   privacy: [
-    { title: 'Thông tin chúng tôi thu thập', text: 'Khi bạn gửi biểu mẫu tư vấn, chúng tôi lưu những thông tin bạn điền: tên và số điện thoại người liên hệ, khối lớp, chương trình, môn học, cùng các mục không bắt buộc nếu bạn chọn cung cấp. Với học sinh dưới 18 tuổi, chúng tôi lưu thêm thông tin liên hệ của phụ huynh hoặc người giám hộ. Chúng tôi không yêu cầu giấy tờ tùy thân, thông tin sức khỏe hay thông tin thanh toán.' },
+    { title: 'Thông tin chúng tôi thu thập', text: 'Khi bạn gửi biểu mẫu đăng ký, chúng tôi lưu những thông tin bạn điền: tên và số điện thoại người liên hệ, khối lớp, chương trình, môn học, cùng các mục không bắt buộc nếu bạn chọn cung cấp. Với học sinh dưới 18 tuổi, chúng tôi lưu thêm thông tin liên hệ của phụ huynh hoặc người giám hộ. Chúng tôi không yêu cầu giấy tờ tùy thân, thông tin sức khỏe hay thông tin thanh toán.' },
     { title: 'Mục đích sử dụng', text: 'Thông tin chỉ được dùng để liên hệ, tư vấn và sắp xếp việc học. Chúng tôi không bán thông tin và không dùng thông tin cho quảng cáo của bên khác.' },
     { title: 'Ai có thể xem', text: 'Hai nhà sáng lập D&N Academy, thông qua khu vực quản trị có mật khẩu. Dữ liệu được lưu trên hạ tầng của nhà cung cấp dịch vụ lưu trữ website và cơ sở dữ liệu; nếu chúng tôi bật thông báo qua email hoặc bảng tính, các dịch vụ đó cũng xử lý một phần thông tin.' },
     { title: 'Bảo vệ và lưu giữ', text: 'Quyền truy cập được giới hạn và các thay đổi quan trọng được ghi lại. Chúng tôi giữ thông tin trong thời gian cần thiết cho việc tư vấn và học tập, và xóa khi bạn yêu cầu hoặc khi không còn cần nữa.' },
     { title: 'Bộ nhớ trình duyệt', text: 'Nội dung biểu mẫu đang điền dở được giữ tạm trong tab trình duyệt của bạn và mất khi bạn đóng tab hoặc gửi thành công. Website không dùng cookie theo dõi. Để chống thư rác, chúng tôi lưu tạm một mã băm của địa chỉ IP, không lưu địa chỉ gốc.' },
-    { title: 'Quyền của bạn', text: 'Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin của mình hoặc của con, và rút lại sự đồng ý bất kỳ lúc nào, bằng cách trả lời khi chúng tôi liên hệ hoặc gửi yêu cầu qua biểu mẫu tư vấn.' },
+    { title: 'Quyền của bạn', text: 'Bạn có thể yêu cầu xem, sửa hoặc xóa thông tin của mình hoặc của con, và rút lại sự đồng ý bất kỳ lúc nào, bằng cách trả lời khi chúng tôi liên hệ hoặc gửi yêu cầu qua biểu mẫu đăng ký.' },
   ] as TextItem[],
   terms: [
-    { title: 'Về website', text: 'Website giới thiệu D&N Academy, một đội ngũ gia sư và cố vấn học tập độc lập, và tiếp nhận yêu cầu tư vấn. Tên Vinschool, Vinhomes, Cambridge, VAS, Đại học Bách khoa TP.HCM và các tổ chức khác chỉ được nhắc đến để mô tả nền tảng học tập hoặc khu vực, không thể hiện quan hệ hợp tác hay bảo trợ.' },
-    { title: 'Đăng ký tư vấn', text: 'Gửi biểu mẫu là yêu cầu được liên hệ, không phải hợp đồng dạy học và không phát sinh chi phí. Việc nhận học sinh, môn học, lịch học và học phí được thống nhất riêng giữa gia đình và D&N Academy.' },
+    { title: 'Về website', text: 'Website giới thiệu D&N Academy, một đội ngũ gia sư và cố vấn học tập độc lập, và tiếp nhận đăng ký học thử. Tên Vinschool, Vinhomes, Cambridge, VAS, Đại học Bách khoa TP.HCM và các tổ chức khác chỉ được nhắc đến để mô tả nền tảng học tập hoặc khu vực, không thể hiện quan hệ hợp tác hay bảo trợ.' },
+    { title: 'Đăng ký học thử', text: 'Gửi biểu mẫu là yêu cầu được liên hệ, không phải hợp đồng dạy học và không phát sinh chi phí. Việc nhận học sinh, môn học, lịch học và học phí được thống nhất riêng giữa gia đình và D&N Academy.' },
     { title: 'Kết quả học tập', text: 'Các trường hợp tiến bộ trên website là ví dụ thực tế, không phải cam kết. Kết quả của mỗi học sinh phụ thuộc vào nhiều yếu tố.' },
     { title: 'Thông tin bạn cung cấp', text: 'Vui lòng cung cấp thông tin chính xác và chỉ gửi thông tin của người khác khi họ đã đồng ý. Học sinh dưới 18 tuổi cần được phụ huynh hoặc người giám hộ cho phép.' },
     { title: 'Nội dung', text: 'Nội dung và nhận diện D&N Academy thuộc về D&N Academy. Ảnh minh họa thuộc về các tác giả tương ứng theo giấy phép được ghi trên trang.' },

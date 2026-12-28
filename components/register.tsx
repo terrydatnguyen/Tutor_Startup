@@ -8,7 +8,9 @@ import {
   curricula, emptyLead, goals, grades, modes, registrants, subjects, tutors, validateLead,
   type LeadErrors, type LeadField, type LeadInput,
 } from '@/lib/lead';
+import { areaLabels } from '@/lib/labels';
 import type { Lang } from '@/lib/routes';
+import { Send } from './marks';
 
 type Form = Content['form'];
 type Prefill = Partial<LeadInput>;
@@ -16,7 +18,7 @@ type SendError = keyof Form['errors'];
 
 const RegisterContext = createContext<(prefill?: Prefill) => void>(() => {});
 const draftKey = 'dn-consultation-draft';
-const optionalFields: LeadField[] = ['email', 'school', 'area', 'vinhomes', 'tutor', 'mode', 'schedule', 'goals', 'difficulty', 'note'];
+const optionalFields: LeadField[] = ['email', 'school', 'tutor', 'mode', 'schedule', 'goals', 'difficulty', 'note'];
 
 /** crypto.randomUUID needs HTTPS; this also works when testing from a phone over plain http. */
 function uuid() {
@@ -26,16 +28,16 @@ function uuid() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('').replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
 }
 
-export function RegisterButton({ children, className = 'button', prefill }: { children: ReactNode; className?: string; prefill?: Prefill }) {
+export function RegisterButton({ children, className = 'button', prefill, plain }: { children: ReactNode; className?: string; prefill?: Prefill; plain?: boolean }) {
   const open = useContext(RegisterContext);
   return (
     <button type="button" className={className} aria-haspopup="dialog" onClick={() => open(prefill)}>
-      {children}
+      {plain ? children : <><span>{children}</span><Send /></>}
     </button>
   );
 }
 
-export function RegisterProvider({ lang, form, privacyHref, children }: { lang: Lang; form: Form; privacyHref: string; children: ReactNode }) {
+export function RegisterProvider({ lang, form, areas, privacyHref, children }: { lang: Lang; form: Form; areas: string[]; privacyHref: string; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const openedAt = useRef(0);
@@ -130,7 +132,7 @@ export function RegisterProvider({ lang, form, privacyHref, children }: { lang: 
   const errorText = (field: LeadField) =>
     errors[field] && <p className="field-error" id={`lead-${field}-error`}>{form.fieldErrors[errors[field]]}</p>;
 
-  type TextField = 'name' | 'phone' | 'guardianName' | 'guardianPhone' | 'email' | 'school' | 'area' | 'vinhomes' | 'schedule';
+  type TextField = 'name' | 'phone' | 'guardianName' | 'guardianPhone' | 'email' | 'school' | 'schedule';
   const textField = (field: TextField, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
     <div className="field">
       <label htmlFor={`lead-${field}`}>{form.labels[field]}{props.required && ' *'}</label>
@@ -145,7 +147,7 @@ export function RegisterProvider({ lang, form, privacyHref, children }: { lang: 
       {errorText(field)}
     </div>
   );
-  const selectField = <K extends 'grade' | 'curriculum' | 'tutor' | 'mode'>(field: K, options: readonly LeadInput[K][], label: (value: LeadInput[K]) => string, required = false) => (
+  const selectField = <K extends 'grade' | 'curriculum' | 'area' | 'tutor' | 'mode'>(field: K, options: readonly LeadInput[K][], label: (value: LeadInput[K]) => string, required = false) => (
     <div className="field">
       <label htmlFor={`lead-${field}`}>{form.labels[field]}{required && ' *'}</label>
       <select id={`lead-${field}`} required={required} value={lead[field]} onChange={(event) => set(field, event.target.value as LeadInput[K])} {...errorProps(field)}>
@@ -244,6 +246,7 @@ export function RegisterProvider({ lang, form, privacyHref, children }: { lang: 
                 )}
                 {selectField('grade', grades, (option) => (option === 'other' ? form.grade.other : `${form.grade.prefix} ${option}`), true)}
                 {selectField('curriculum', curricula, (option) => (option ? form.options.curriculum[option] : ''), true)}
+                {selectField('area', [...areaLabels, form.otherArea], (option) => areas[areaLabels.indexOf(option)] ?? option)}
                 {checkGroup('subjects', [...subjects], (option) => form.options.subject[option], true)}
               </div>
 
@@ -254,8 +257,6 @@ export function RegisterProvider({ lang, form, privacyHref, children }: { lang: 
                   {selectField('mode', modes, (option) => (option ? form.options.mode[option] : ''))}
                   {textField('school', { maxLength: 150 })}
                   {textField('email', { type: 'email', autoComplete: 'email', maxLength: 254 })}
-                  {textField('area', { maxLength: 150 })}
-                  {textField('vinhomes', { maxLength: 100 })}
                   <div className="wide">{textField('schedule', { maxLength: 200, placeholder: form.placeholders.schedule })}</div>
                   {checkGroup('goals', [...goals], (option) => form.options.goal[option])}
                   {areaField('difficulty', form.placeholders.difficulty)}
