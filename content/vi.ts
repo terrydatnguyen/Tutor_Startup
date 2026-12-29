@@ -102,6 +102,7 @@ export const vi = {
   },
 
   people: {
+    records: { exam: 'Điểm THPT quốc gia', teaching: 'Kinh nghiệm dạy', unlisted: 'Chưa công bố' },
     registerWith: 'cùng',
     placeholder: 'Ảnh chân dung sẽ được cập nhật',
     headings: {

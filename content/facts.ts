@@ -17,6 +17,8 @@ export type Facts = {
   gpaAverage?: string;
   exam?: [Subject, string][];
   examTotal?: string;
+  /** Confirmed lower bound when total time teaching is unavailable. */
+  minimumTeachingYears?: number;
   aLevel?: [string, string][];
   igcse?: [string, string][];
   scholarships: { school: string; percent: number }[];
@@ -30,6 +32,7 @@ export const facts: Record<PersonKey, Facts> = {
     gpaAverage: '9.4',
     exam: [['math', '9.0'], ['physics', '8.75'], ['computer-science', '8.5']],
     examTotal: '26.25',
+    minimumTeachingYears: 0.5,
     scholarships: [
       { school: 'Vietnamese-German University (VGU)', percent: 100 },
       { school: 'University of Economics and Finance (UEF)', percent: 100 },

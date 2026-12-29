@@ -86,6 +86,7 @@ export const en: Content = {
   },
 
   people: {
+    records: { exam: 'National exam score', teaching: 'Teaching experience', unlisted: 'Unlisted' },
     registerWith: 'with',
     placeholder: 'Portrait to be added',
     headings: {

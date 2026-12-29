@@ -26,8 +26,9 @@ export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode
     founder: founderKeys.map((key) => ({ '@type': 'Person', name: t.people.list[key].name })),
   };
   return (
-    <html lang={lang} className={fontClass} data-scroll-behavior="smooth">
-      <body>
+    <html lang={lang} className={fontClass} data-scroll-behavior="smooth" suppressHydrationWarning>
+      {/* Browser extensions add attributes to <html> and <body> before React starts; only those two are exempt. */}
+      <body suppressHydrationWarning>
         <a className="skip" href="#main">{t.ui.skip}</a>
         <RegisterProvider lang={lang} form={t.form} areas={t.areas} privacyHref={href(lang, 'privacy')}>
           <Header lang={lang} nav={t.nav} ui={t.ui} />

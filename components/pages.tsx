@@ -10,6 +10,7 @@ import { MotionToggle } from './motion';
 import { RegisterButton } from './register';
 import { City, Clouds, Highland, Plane, Planes, Stage } from './scene';
 import { Subjects } from './subjects';
+import { TutorRecord } from './tutor-record';
 
 export type PageProps = { t: Content; lang: Lang };
 type Item = { title: string; text: string };
@@ -75,20 +76,56 @@ function PersonCard({ t, lang, person }: PageProps & { person: PersonKey }) {
   );
 }
 
-/** Everyone's full record on one page, founders first. */
-export function Records({ t }: PageProps) {
+/** Everyone as a playing card, founders first: the picture and name on one side, three facts on the other. */
+export function Records({ t, lang }: PageProps) {
+  const { records, headings } = t.people;
+  const yearFormat = new Intl.NumberFormat(lang, { style: 'unit', unit: 'year', unitDisplay: 'long' });
   return (
     <>
-      <SkyHead title={t.meta.records.title}>
-        <ul className="jump">{personKeys.map((key) => <li key={key}><a className={`who-${key}`} href={`#${key}`}><PlaneBadge person={key} />{t.people.list[key].name}</a></li>)}</ul>
-      </SkyHead>
-      {founderKeys.map((key) => <Resume key={key} t={t} person={key} />)}
-      {tutorKeys.map((key) => <Resume key={key} t={t} person={key} />)}
+      <SkyHead title={t.meta.records.title} />
+      <div className="tutor-room"><ul className="container tutor-deck">
+        {personKeys.map((person) => {
+          const { name, shortName, skills } = t.people.list[person];
+          const { examTotal, minimumTeachingYears } = facts[person];
+          const row = (label: string, value: ReactNode, words?: boolean) => (
+            <div className={words ? 'words' : undefined}><dt>{label}</dt><dd className={value ? undefined : 'unlisted'}>{value || records.unlisted}</dd></div>
+          );
+          return (
+            <TutorRecord key={person} person={person} name={name} openLabel={t.team.open} closeLabel={t.form.close} corner={<CardCorner name={name} />}
+              front={
+                <div className="tutor-front">
+                  <Portrait t={t} person={person} />
+                  <h2>{name}</h2>
+                </div>
+              }
+              back={
+                <div className="tutor-back">
+                  <dl>
+                    {row(records.exam, examTotal && <>{examTotal}<small>/30</small></>)}
+                    {row(records.teaching, minimumTeachingYears != null && `≥ ${yearFormat.format(minimumTeachingYears)}`)}
+                    {row(headings.skills, skills.join(', '), true)}
+                  </dl>
+                  <span className="more-link">{t.team.open}<Arrow /></span>
+                </div>
+              }
+              action={<RegisterButton prefill={{ tutor: person }}>{t.hero.cta}<span className="sr-only"> {t.people.registerWith} {shortName}</span></RegisterButton>}
+            >
+              <Resume t={t} person={person} />
+            </TutorRecord>
+          );
+        })}
+      </ul></div>
     </>
   );
 }
 
-const PlaneBadge = ({ person }: { person: PersonKey }) => <svg className="badge" viewBox="-250 -120 260 260" aria-hidden="true"><Plane who={person} /></svg>;
+/** The index in the corner of a playing card: the initial of the given name, and a paper plane for a suit. */
+const CardCorner = ({ name }: { name: string }) => (
+  <span className="corner" aria-hidden="true">
+    {name.split(' ').at(-1)?.[0]}
+    <svg viewBox="0 0 32 32"><path d="M29 3 2 14l8 4z" /><path d="M29 3 12 19l1 10 5-7 6 4z" /></svg>
+  </span>
+);
 
 /** The story of the two founders. */
 export function Story({ t, lang }: PageProps) {
@@ -154,7 +191,7 @@ function Portrait({ t, person }: { t: Content; person: PersonKey }) {
 
 const Rows = ({ items }: { items: Item[] }) => <dl className="rows">{items.map((item) => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>;
 const Chips = ({ items }: { items: string[] }) => <ul className="chips">{items.map((item) => <li key={item}>{item}</li>)}</ul>;
-const Block = ({ title, size, children }: { title: string; size?: 'wide' | 'narrow' | 'full'; children: ReactNode }) => <section className={size}><h3>{title}</h3>{children}</section>;
+const Block = ({ title, size, children }: { title: string; size?: 'full'; children: ReactNode }) => <section className={size}><h3>{title}</h3>{children}</section>;
 
 /** One person's record. Sections without content are left out, so a new tutor can start with only a few facts. */
 function Resume({ t, person }: { t: Content; person: PersonKey }) {
@@ -165,14 +202,13 @@ function Resume({ t, person }: { t: Content; person: PersonKey }) {
     <div><h4>{title}</h4><ul className="grades">{rows.map(([subject, grade]) => <li key={subject} data-grade={grade}><strong>{grade}</strong>{subject}</li>)}</ul></div>
   );
   return (
-    <article className={`container resume who-${person}`} id={person}>
+    <article className="resume">
       <header>
         <Portrait t={t} person={person} />
         <div>
-          <h2>{text.name}</h2>
+          <h2 id={`profile-${person}`}>{text.name}</h2>
           <p className="role">{text.role}{text.born && <><br />{text.born}</>}</p>
           <p>{text.summary}</p>
-          <RegisterButton prefill={{ tutor: person }}>{t.hero.cta}<span className="sr-only"> {t.people.registerWith} {text.shortName}</span></RegisterButton>
         </div>
         <dl className="scores">
           {ielts && <div><dt>{h.ielts}</dt><dd>{ielts}</dd></div>}
@@ -182,11 +218,11 @@ function Resume({ t, person }: { t: Content; person: PersonKey }) {
       </header>
 
       <div className="resume-body">
-        <Block title={h.education} size="wide">
+        <Block title={h.education} size="full">
           <ol className="path">{text.education.map((item) => <li key={item.title}><strong>{item.title}</strong><p>{item.text}</p></li>)}</ol>
         </Block>
         {exam && (
-          <Block title={h.exam} size="narrow">
+          <Block title={h.exam} size="full">
             <ul className="bars">{exam.map(([subject, score]) => <li key={subject}><i style={{ height: `${Number(score) * 10}%` }}><strong>{score}</strong></i><span>{t.form.options.subject[subject]}</span></li>)}</ul>
             {gpa && <p className="years"><span>{h.gpaYears}</span>{gpa.map((value, index) => <span key={index}><strong>{value.toFixed(1)}</strong> {h.grade} {index + 10}</span>)}</p>}
           </Block>
@@ -218,11 +254,20 @@ function Resume({ t, person }: { t: Content; person: PersonKey }) {
           </Block>
         )}
         <Block title={h.achievements}><ul className="points">{text.achievements.map((item) => <li key={item}><Tick />{item}</li>)}</ul></Block>
-        {text.volunteering.length > 0 && <Block title={h.volunteering}><Rows items={text.volunteering} /></Block>}
-        {text.projects.length > 0 && <Block title={h.projects}><Rows items={text.projects} /></Block>}
         <Block title={h.strengths}><Chips items={text.strengths} /><p className="hint">{h.strengthsNote}</p></Block>
         <Block title={h.skills}><Chips items={text.skills} /></Block>
-        <Block title={h.philosophy} size="full"><blockquote>{text.philosophy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</blockquote></Block>
+        {text.volunteering.length > 0 && <Block title={h.volunteering}><Rows items={text.volunteering} /></Block>}
+        {text.projects.length > 0 && <Block title={h.projects}><Rows items={text.projects} /></Block>}
+        <Block title={h.philosophy} size="full">
+          <figure className="tutor-quote">
+            <blockquote>
+              <span className="tutor-quote-mark" aria-hidden="true">“</span>
+              {text.philosophy.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <span className="tutor-quote-mark tutor-quote-end" aria-hidden="true">”</span>
+            </blockquote>
+            <figcaption>{text.name}</figcaption>
+          </figure>
+        </Block>
       </div>
     </article>
   );
