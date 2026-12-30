@@ -71,7 +71,7 @@ const drawings: Partial<Record<Subject, ReactNode>> = {
   ),
 };
 
-/** Every subject, who teaches it and for which curriculum. A tile opens the form with that subject chosen. */
+/** Each tile shows the available curricula and opens the form with that subject chosen. */
 export function Subjects({ t }: { t: Content }) {
   const { title, note, order } = t.subjects;
   return (
@@ -79,14 +79,18 @@ export function Subjects({ t }: { t: Content }) {
       <h2>{title}</h2>
       <ul>
         {order.map((subject) => {
-          const teachers = personKeys.filter((key) => t.people.list[key].teaches[subject]);
+          const offerings = personKeys.flatMap((tutor) => {
+            const curriculum = t.people.list[tutor].teaches[subject];
+            return curriculum ? [{ tutor, curriculum }] : [];
+          });
+          const curricula = [...new Set(offerings.map(({ curriculum }) => curriculum))];
           return (
             <li key={subject}>
-              <RegisterButton plain className="subject" prefill={{ subjects: [subject], ...(teachers.length === 1 && { tutor: teachers[0] }) }}>
+              <RegisterButton plain className="subject" prefill={{ subjects: [subject], ...(offerings.length === 1 && { tutor: offerings[0].tutor }) }}>
                 <svg viewBox="0 0 72 72" aria-hidden="true">{drawings[subject]}</svg>
                 <span>
                   <strong>{t.form.options.subject[subject]}<Arrow /></strong>
-                  {teachers.map((key) => <span key={key} className={`who-${key}`}><b>{t.people.list[key].shortName}</b> <small>{t.people.list[key].teaches[subject]}</small></span>)}
+                  {curricula.map((curriculum) => <span className="subject-curriculum" key={curriculum}>{curriculum}</span>)}
                 </span>
               </RegisterButton>
             </li>
