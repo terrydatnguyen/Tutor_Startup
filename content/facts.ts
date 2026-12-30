@@ -31,8 +31,8 @@ export const facts: Record<PersonKey, Facts> = {
   dat: {
     portrait: '/images/dat.webp',
     ielts: '7.0',
-    gpa: [9.2, 9.4, 9.6],
-    gpaAverage: '9.6',
+    gpa: [9.4, 9.6, 9.6],
+    gpaAverage: '9.5',
     exam: [['math', '9.0'], ['physics', '8.75'], ['computer-science', '8.5']],
     examTotal: '26.25',
     scholarships: [

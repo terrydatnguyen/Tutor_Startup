@@ -143,7 +143,7 @@ const CardCorner = ({ name }: { name: string }) => (
   </span>
 );
 
-/** The story of the two founders. */
+/** The story of the two founders. Hidden for now: see lib/routes.ts. */
 export function Story({ t, lang }: PageProps) {
   const { intro, chapters, meet } = t.story;
   return (
@@ -348,7 +348,7 @@ export function Footer({ t, lang }: PageProps) {
         <div className="footer-top">
           <p className="brand">D&amp;N Academy</p>
           <p>{t.slogan}</p>
-          <ul>{(['home', 'records', 'story', 'faq'] as const).map((key) => <li key={key}><Link href={href(lang, key)}>{t.nav[key]}</Link></li>)}</ul>
+          <ul>{(['home', 'records', /* 'story', */ 'faq'] as const).map((key) => <li key={key}><Link href={href(lang, key)}>{t.nav[key]}</Link></li>)}</ul>
         </div>
         <p>{t.footer.intro} {t.footer.disclosure}</p>
         <ul>

@@ -8,7 +8,7 @@ import { fontClass } from '@/lib/fonts';
 import { findPage, findPerson, href, pageKeys, personHref, routes, type Lang, type PageKey } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 import { Header } from './header';
-import { Faq, Final, Footer, Home, Legal, Record, Records, Story, type PageProps } from './pages';
+import { Faq, Final, Footer, Home, Legal, Record, Records, /* Story, */ type PageProps } from './pages';
 import { RegisterProvider } from './register';
 
 export const viewport: Viewport = { themeColor: '#C9E9F4' };
@@ -48,7 +48,7 @@ function JsonLd({ data }: { data: object }) {
 const pages: Record<PageKey, (props: PageProps) => ReactNode> = {
   home: (p) => <><Home {...p} /><Final {...p} /></>,
   records: (p) => <><Records {...p} /><Final {...p} /></>,
-  story: (p) => <><Story {...p} /><Final {...p} /></>,
+  // story: (p) => <><Story {...p} /><Final {...p} /></>,
   faq: (p) => (
     <>
       <Faq {...p} />

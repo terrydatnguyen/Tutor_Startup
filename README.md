@@ -1,6 +1,6 @@
 # D&N Academy
 
-Website song ngữ (tiếng Việt mặc định, tiếng Anh ở `/en`) với bốn trang: trang chủ, hồ sơ gia sư, câu chuyện, hỏi đáp. Kèm biểu mẫu đăng ký tư vấn lưu vào database, và trang quản trị ở `/admin`.
+Website song ngữ (tiếng Việt mặc định, tiếng Anh ở `/en`) với ba trang: trang chủ, hồ sơ gia sư, hỏi đáp (trang câu chuyện đang tạm ẩn, xem `lib/routes.ts`). Kèm biểu mẫu đăng ký tư vấn lưu vào database, và trang quản trị ở `/admin`.
 
 Công nghệ: Next.js 16, React 19, TypeScript, libSQL (file SQLite khi chạy trên máy, Turso khi đưa lên mạng). Cần Node 22.18 trở lên.
 

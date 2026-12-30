@@ -25,13 +25,13 @@ export const vi = {
       description: 'Gia sư 1 kèm 1 từ lớp 1 đến lớp 12, chương trình Bộ GD&ĐT, song ngữ và Cambridge. Nhận lớp tại Vinhomes Central Park, Golden River, Quận 1, Quận 2, Quận 4 và Bình Thạnh.',
     },
     records: { title: 'Hồ sơ gia sư', description: 'Học vấn, điểm số, học bổng và kinh nghiệm giảng dạy của Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên và Nguyễn Gia Ngân.' },
-    story: { title: 'Câu chuyện của Đạt và Nguyên', description: 'Một người từ Vinschool, một người từ VAS và Cambridge: câu chuyện của hai nhà sáng lập D&N Academy.' },
+    // story: { title: 'Câu chuyện của Đạt và Nguyên', description: 'Một người từ Vinschool, một người từ VAS và Cambridge: câu chuyện của hai nhà sáng lập D&N Academy.' },
     faq: { title: 'Hỏi đáp', description: 'Giải đáp về khối lớp, chương trình, cách học, học phí và quy trình đăng ký tại D&N Academy.' },
     privacy: { title: 'Chính sách bảo mật', description: 'Cách D&N Academy thu thập, sử dụng và bảo vệ thông tin đăng ký.' },
     terms: { title: 'Điều khoản sử dụng', description: 'Điều khoản sử dụng website D&N Academy.' },
   } satisfies Record<PageKey, { title: string; description: string }>,
 
-  nav: { home: 'Trang chủ', records: 'Hồ sơ', story: 'Câu chuyện', faq: 'Hỏi đáp' },
+  nav: { home: 'Trang chủ', records: 'Hồ sơ', /* story: 'Câu chuyện', */ faq: 'Hỏi đáp' },
   ui: { skip: 'Đến nội dung chính', mainNav: 'Điều hướng chính', otherLang: 'English', otherLangShort: 'EN', pause: 'Dừng chuyển động', play: 'Bật chuyển động' },
   slogan: 'Vượt qua điểm số. Vượt qua giới hạn.',
 
@@ -197,10 +197,10 @@ export const vi = {
       ngan: {
         name: 'Nguyễn Gia Ngân',
         shortName: 'Gia Ngân',
-        role: 'Gia sư | IELTS, SAT Math, Toán và Vật lý',
+        role: 'Gia sư | Toán, Vật lý, Tiếng Anh, IELTS và SAT Math',
         born: 'Sinh năm 2008',
-        summary: 'Thủ khoa đầu vào ngành Trí tuệ Nhân tạo, chương trình liên kết Bách khoa × UTS. Kèm 1 kèm 1 IELTS chuyên sâu Writing và tiếng Anh THCS, nhận dạy thêm SAT Math, Toán và Vật lý.',
-        focus: 'IELTS chuyên sâu Writing, SAT Math, Toán, Vật lý, Tiếng Anh THCS',
+        summary: 'Thủ khoa đầu vào ngành Trí tuệ Nhân tạo, chương trình liên kết Bách khoa × UTS. Dạy Toán, Vật lý và Tiếng Anh từ lớp 1 đến lớp 12, kèm 1 kèm 1 IELTS chuyên sâu Writing và nhận dạy thêm SAT Math.',
+        focus: 'Toán, Vật lý, Tiếng Anh từ lớp 1 đến lớp 12, IELTS chuyên sâu Writing, SAT Math',
         highlights: ['Thủ khoa đầu vào Trí tuệ Nhân tạo, Bách khoa × UTS', 'Cựu học sinh chuyên Lý, Phổ thông Năng khiếu', 'Đang kèm 1 kèm 1 IELTS Writing từ 09/2025'],
         education: [
           { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Cử nhân Trí tuệ Nhân tạo, chương trình liên kết với University of Technology Sydney (Úc), từ 2026. Thủ khoa đầu vào: 99.28/100' },
@@ -224,13 +224,13 @@ export const vi = {
           { title: 'PRISE, thực tập nghiên cứu tại Đại học Bách khoa, 06/2024–09/2024', text: 'Trưởng nhóm 3 người thiết kế, mô phỏng bộ ALU. Đồng tổ chức 8 workshop cho hơn 300 học sinh.' },
         ],
         skills: ['Tiếng Anh học thuật C1', 'Chấm chữa Writing theo tiêu chí IELTS', 'Soạn tài liệu bằng LaTeX', 'Thiết kế học liệu trực quan', 'Đứng lớp và dẫn workshop'],
-        strengths: ['IELTS 4 kỹ năng', 'IELTS Writing', 'SAT Math', 'Toán THCS và THPT', 'Vật lý', 'Tiếng Anh THCS'],
+        strengths: ['IELTS 4 kỹ năng', 'IELTS Writing', 'SAT Math', 'Toán lớp 1 đến 12', 'Vật lý lớp 1 đến 12', 'Tiếng Anh lớp 1 đến 12'],
         philosophy: [
           'Hiểu bản chất: giải thích vì sao đúng, vì sao sai thay vì học thuộc mẫu.',
           'Cá nhân hóa: điều chỉnh nội dung theo trình độ, mục tiêu và tốc độ tiếp thu.',
           'Tự học bền vững: sổ lỗi sai và checklist để học sinh tự sửa bài.',
         ],
-        teaches: { math: 'SAT Math, THCS và THPT', physics: 'Nền tảng chuyên Lý', english: 'IELTS, tiếng Anh THCS' },
+        teaches: { math: 'SAT Math, lớp 1 đến 12', physics: 'Lớp 1 đến 12', english: 'IELTS, lớp 1 đến 12' },
         experience: [
           { title: 'IELTS Writing, 1 kèm 1, từ 09/2025', text: 'Chấm chữa Task 1 và Task 2 theo 4 tiêu chí chấm IELTS, chỉ rõ lỗi làm mất điểm. Hướng dẫn lập dàn ý, phát triển luận điểm, xây kho cấu trúc câu và từ vựng theo chủ đề.' },
           { title: 'IELTS, 1 kèm 1', text: 'Xây lộ trình theo band mục tiêu, luyện đề sát đề thật và phân tích lỗi sau mỗi buổi.' },
