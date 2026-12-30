@@ -3,12 +3,12 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { content } from '@/content';
-import { founderKeys } from '@/content/facts';
+import { founderKeys, personKeys } from '@/content/facts';
 import { fontClass } from '@/lib/fonts';
-import { findPage, href, pageKeys, routes, type Lang, type PageKey } from '@/lib/routes';
+import { findPage, findPerson, href, pageKeys, personHref, routes, type Lang, type PageKey } from '@/lib/routes';
 import { siteUrl } from '@/lib/site';
 import { Header } from './header';
-import { Faq, Final, Footer, Home, Legal, Records, Story, type PageProps } from './pages';
+import { Faq, Final, Footer, Home, Legal, Record, Records, Story, type PageProps } from './pages';
 import { RegisterProvider } from './register';
 
 export const viewport: Viewport = { themeColor: '#C9E9F4' };
@@ -69,23 +69,33 @@ type PageParams = { params: Promise<{ slug?: string[] }> };
 export function createPage(lang: Lang) {
   return {
     async Page({ params }: PageParams) {
-      const key = findPage(lang, (await params).slug);
+      const { slug } = await params;
+      const person = findPerson(lang, slug);
+      if (person) return <Record t={content[lang]} lang={lang} person={person} />;
+      const key = findPage(lang, slug);
       if (!key) notFound();
       return pages[key]({ t: content[lang], lang });
     },
-    params: () => pageKeys.map((key) => ({ slug: routes[key][lang].split('/').filter(Boolean) })),
+    params: () => [
+      ...pageKeys.map((key) => ({ slug: routes[key][lang].split('/').filter(Boolean) })),
+      ...personKeys.map((person) => ({ slug: [routes.records[lang], person] })),
+    ],
     async metadata({ params }: PageParams): Promise<Metadata> {
-      const key = findPage(lang, (await params).slug);
-      if (!key) return {};
-      const { title, description } = content[lang].meta[key];
+      const { slug } = await params;
+      const person = findPerson(lang, slug);
+      const key = findPage(lang, slug);
+      if (!person && !key) return {};
+      const { meta, people } = content[lang];
+      const { title, description } = person ? { title: people.list[person].name, description: people.list[person].summary } : meta[key!];
+      const path = (to: Lang) => (person ? personHref(to, person) : href(to, key!));
       const fullTitle = key === 'home' ? title : `${title} | D&N Academy`;
       return {
         metadataBase: new URL(siteUrl),
         title: fullTitle,
         description,
-        alternates: { canonical: href(lang, key), languages: { vi: href('vi', key), en: href('en', key), 'x-default': href('vi', key) } },
+        alternates: { canonical: path(lang), languages: { vi: path('vi'), en: path('en'), 'x-default': path('vi') } },
         openGraph: {
-          type: 'website', siteName: 'D&N Academy', title: fullTitle, description, url: href(lang, key),
+          type: 'website', siteName: 'D&N Academy', title: fullTitle, description, url: path(lang),
           locale: lang === 'vi' ? 'vi_VN' : 'en_US', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'D&N Academy' }],
         },
         twitter: { card: 'summary_large_image' },

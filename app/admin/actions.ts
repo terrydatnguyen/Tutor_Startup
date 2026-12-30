@@ -3,6 +3,7 @@
 import { refresh } from 'next/cache';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { isPerson } from '@/content/facts';
 import { requireAdmin, signIn, signOut } from '@/lib/auth';
 import { statuses, type Status } from '@/lib/lead';
 import { addNote, assignTutor, deleteLead, setStatus } from '@/lib/leads';
@@ -39,7 +40,7 @@ export async function changeStatus(form: FormData) {
 export async function changeTutor(form: FormData) {
   const admin = await requireAdmin();
   const tutor = text(form, 'tutor');
-  if (tutor === '' || tutor === 'dat' || tutor === 'nguyen') await assignTutor(admin, text(form, 'id'), tutor);
+  if (tutor === '' || isPerson(tutor)) await assignTutor(admin, text(form, 'id'), tutor);
   refresh();
 }
 

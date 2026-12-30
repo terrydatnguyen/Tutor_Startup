@@ -86,7 +86,7 @@ export function Subjects({ t }: { t: Content }) {
                 <svg viewBox="0 0 72 72" aria-hidden="true">{drawings[subject]}</svg>
                 <span>
                   <strong>{t.form.options.subject[subject]}<Arrow /></strong>
-                  {teachers.map((key) => <span key={key} className={`who-${key}`}><b>{t.people.list[key].shortName}</b> {t.people.list[key].teaches[subject]}</span>)}
+                  {teachers.map((key) => <span key={key} className={`who-${key}`}><b>{t.people.list[key].shortName}</b> <small>{t.people.list[key].teaches[subject]}</small></span>)}
                 </span>
               </RegisterButton>
             </li>

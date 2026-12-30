@@ -4,13 +4,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Content } from '@/content';
-import { href, pageKeys, type Lang } from '@/lib/routes';
+import { href, pageKeys, routes, type Lang } from '@/lib/routes';
 import { NavIcon } from './marks';
 
 export function Header({ lang, nav, ui }: { lang: Lang; nav: Content['nav']; ui: Content['ui'] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const current = pageKeys.find((key) => href(lang, key) === pathname);
+  // A person's page belongs to the records page, in both languages.
+  const parts = pathname.split('/');
+  const person = parts.at(-2) === routes.records[lang] ? `/${parts.at(-1)}` : '';
+  const current = pageKeys.find((key) => href(lang, key) + person === pathname);
   const other: Lang = lang === 'vi' ? 'en' : 'vi';
 
   useEffect(() => {
@@ -31,7 +34,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content['nav']; ui:
             ))}
           </ul>
         </nav>
-        <a className="lang" href={href(other, current ?? 'home')} hrefLang={other} lang={other} aria-label={ui.otherLang}>{ui.otherLangShort}</a>
+        <a className="lang" href={href(other, current ?? 'home') + person} hrefLang={other} lang={other} aria-label={ui.otherLang}>{ui.otherLangShort}</a>
       </div>
     </header>
   );

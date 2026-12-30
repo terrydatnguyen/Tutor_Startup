@@ -8,7 +8,7 @@ export const curricula = [
 export const subjects = [
   'math', 'physics', 'chemistry', 'biology', 'english', 'computer-science', 'programming', 'business', 'logic', 'science', 'other',
 ] as const;
-export const tutors = ['dat', 'nguyen', 'advise'] as const;
+export const tutors = ['dat', 'nguyen', 'ngan', 'advise'] as const;
 export const modes = ['offline', 'online', 'flexible'] as const;
 export const goals = [
   'foundation', 'grades', 'catch-up', 'advance', 'tests', 'cambridge-exam', 'study-skills', 'logic', 'other',

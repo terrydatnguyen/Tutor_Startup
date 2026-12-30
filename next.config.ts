@@ -14,6 +14,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // `npm run dev` only: without this, opening the site by IP (a phone on the same Wi-Fi) shows pages whose buttons do nothing.
+  allowedDevOrigins: ['127.0.0.1', '192.168.*.*', '10.*.*.*'],
   turbopack: { root: import.meta.dirname },
   // The site has separate root layouts (Vietnamese, English, admin), so unmatched URLs need one shared 404.
   experimental: { globalNotFound: true },

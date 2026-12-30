@@ -1,3 +1,5 @@
+import { isPerson, type PersonKey } from '@/content/facts';
+
 export type Lang = 'vi' | 'en';
 
 export const routes = {
@@ -21,4 +23,11 @@ export function href(lang: Lang, key: PageKey): string {
 export function findPage(lang: Lang, slug: string[] | undefined): PageKey | null {
   const path = (slug ?? []).join('/');
   return pageKeys.find((key) => routes[key][lang] === path) ?? null;
+}
+
+/** One person's own page, under the records page. */
+export const personHref = (lang: Lang, person: PersonKey) => `${href(lang, 'records')}/${person}`;
+export function findPerson(lang: Lang, slug: string[] | undefined): PersonKey | null {
+  const [page, person, ...rest] = slug ?? [];
+  return page === routes.records[lang] && isPerson(person) && rest.length === 0 ? person : null;
 }

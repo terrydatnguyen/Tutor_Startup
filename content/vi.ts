@@ -8,10 +8,13 @@ import type { PersonKey } from './facts';
 type TextItem = { title: string; text: string };
 type PersonText = {
   name: string; shortName: string; role: string; born: string; summary: string;
+  /** The back of the card: what this person takes, and up to three things worth knowing first. */
+  focus: string; highlights: string[];
   education: TextItem[]; achievements: string[]; volunteering: TextItem[]; projects: TextItem[];
   skills: string[]; strengths: string[]; philosophy: string[];
   /** Subjects this person takes, and for which curriculum. */
   teaches: Partial<Record<Subject, string>>;
+  experience: TextItem[];
   cases: { subject: string; format: string; duration: string; before: string; after: string; text: string }[];
 };
 
@@ -21,7 +24,7 @@ export const vi = {
       title: 'D&N Academy – Gia sư 1 kèm 1 cho học sinh Vinhomes Central Park, Golden River',
       description: 'Gia sư 1 kèm 1 từ lớp 1 đến lớp 12, chương trình Bộ GD&ĐT, song ngữ và Cambridge. Nhận lớp tại Vinhomes Central Park, Golden River, Quận 1, Quận 2, Quận 4 và Bình Thạnh.',
     },
-    records: { title: 'Hồ sơ gia sư', description: 'Học vấn, điểm số, học bổng và kinh nghiệm giảng dạy của Nguyễn Tấn Đạt và Huỳnh Lâm Nguyên.' },
+    records: { title: 'Hồ sơ gia sư', description: 'Học vấn, điểm số, học bổng và kinh nghiệm giảng dạy của Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên và Nguyễn Gia Ngân.' },
     story: { title: 'Câu chuyện của Đạt và Nguyên', description: 'Một người từ Vinschool, một người từ VAS và Cambridge: câu chuyện của hai nhà sáng lập D&N Academy.' },
     faq: { title: 'Hỏi đáp', description: 'Giải đáp về khối lớp, chương trình, cách học, học phí và quy trình đăng ký tại D&N Academy.' },
     privacy: { title: 'Chính sách bảo mật', description: 'Cách D&N Academy thu thập, sử dụng và bảo vệ thông tin đăng ký.' },
@@ -102,12 +105,13 @@ export const vi = {
   },
 
   people: {
-    records: { exam: 'Điểm THPT quốc gia', teaching: 'Kinh nghiệm dạy', unlisted: 'Chưa công bố' },
+    records: { founder: 'Đồng sáng lập', tutor: 'Gia sư', focus: 'Nhận dạy', highlights: 'Điểm nổi bật', all: 'Tất cả hồ sơ' },
+    scores: { ielts: 'IELTS', sat: 'SAT', aptitude: 'ĐGNL ĐHQG', gpa: 'GPA THPT', exam: 'Thi THPT' },
     registerWith: 'cùng',
     placeholder: 'Ảnh chân dung sẽ được cập nhật',
     headings: {
       cambridge: 'Cambridge',
-      ielts: 'IELTS Overall', gpa: 'GPA trung bình THPT', gpaYears: 'Điểm trung bình từng năm', grade: 'Lớp', exam: 'Thi tốt nghiệp THPT quốc gia', total: 'Tổng ba môn',
+      gpaYears: 'Điểm trung bình từng năm', grade: 'Lớp', exam: 'Thi tốt nghiệp THPT quốc gia',
       scholarships: 'Học bổng đại học', education: 'Học vấn', achievements: 'Thành tích học thuật', teaching: 'Kinh nghiệm giảng dạy',
       volunteering: 'Tình nguyện và cộng đồng', projects: 'Dự án công nghệ', skills: 'Kỹ năng', philosophy: 'Quan điểm giảng dạy',
       strengths: 'Có thể dạy', strengthsNote: 'Môn học và lịch dạy cụ thể được xác nhận khi trao đổi.',
@@ -119,6 +123,8 @@ export const vi = {
         role: 'Co-founder | STEM & Academic Mentor',
         born: 'Sinh năm 2008',
         summary: 'Cựu học sinh Vinschool Central Park, mạnh về Toán, Vật lý và lập trình. Đã trực tiếp dạy kèm 1 kèm 1 cả online lẫn trực tiếp.',
+        focus: 'Toán, Vật lý, Tin học, lập trình và tư duy logic, chương trình Bộ GD&ĐT',
+        highlights: ['Cựu học sinh THPT Vinschool Central Park', 'Đã kèm Toán lớp 7 và Vật lý lớp 9', 'Học bổng 100% VGU và UEF'],
         education: [
           { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Khoa học Máy tính – Trí tuệ Nhân tạo' },
           { title: 'RAISE Lab – Responsible AI & Software Engineering Lab', text: 'Thành viên nhóm nghiên cứu của TS. Lê Xuân Bách' },
@@ -149,6 +155,7 @@ export const vi = {
           math: 'Bộ GD&ĐT, lớp 1 đến 12', physics: 'Bộ GD&ĐT, THCS và THPT', 'computer-science': 'Bộ GD&ĐT, THCS và THPT',
           programming: 'Python, C/C++, Java', logic: 'Tiểu học và THCS',
         },
+        experience: [],
         cases: [
           { subject: 'Toán lớp 7', format: '1 kèm 1, trực tiếp', duration: '6 tháng', before: '6.0+', after: '9.0+', text: 'Tập trung củng cố kiến thức nền, xây dựng lộ trình ôn tập và rèn luyện tư duy giải toán theo từng mức độ.' },
           { subject: 'Vật lý lớp 9', format: '1 kèm 1, online', duration: '3 tháng', before: '7.0', after: '9.0+', text: 'Hệ thống hóa kiến thức, giúp học sinh hiểu bản chất công thức và hình thành phương pháp giải bài phù hợp.' },
@@ -160,6 +167,8 @@ export const vi = {
         role: 'Co-founder | Cambridge & Academic Mentor',
         born: '',
         summary: 'Mười hai năm tại VAS với chương trình Việt Nam kết hợp Cambridge. Mạnh về Toán, Hóa học, Tiếng Anh và giao tiếp học thuật.',
+        focus: 'Toán, Hóa, Tiếng Anh, Sinh, Tin học, Business, chương trình song ngữ và Cambridge',
+        highlights: ['12 năm học chương trình Việt Nam và Cambridge tại VAS', '5 A* IGCSE; A-Level 1 A*, 2 A', 'Diễn giả TEDxUIT HCM 2026'],
         education: [
           { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Khoa học Máy tính – Trí tuệ Nhân tạo, 2024–2028. GPA 3.3/4.0' },
           { title: 'Vietnam Australia International School (VAS)', text: '2012–2024. Hoàn thành chương trình giáo dục phổ thông Việt Nam kết hợp chương trình quốc tế Cambridge' },
@@ -182,6 +191,50 @@ export const vi = {
           math: 'Song ngữ, Cambridge Primary đến A-Level', chemistry: 'Bộ GD&ĐT, song ngữ, IGCSE, A-Level', english: 'Bộ GD&ĐT, song ngữ, IGCSE',
           biology: 'IGCSE', 'computer-science': 'IGCSE', business: 'A-Level',
         },
+        experience: [],
+        cases: [],
+      },
+      ngan: {
+        name: 'Nguyễn Gia Ngân',
+        shortName: 'Gia Ngân',
+        role: 'Gia sư | IELTS, SAT Math, Toán và Vật lý',
+        born: 'Sinh năm 2008',
+        summary: 'Thủ khoa đầu vào ngành Trí tuệ Nhân tạo, chương trình liên kết Bách khoa × UTS. Kèm 1 kèm 1 IELTS chuyên sâu Writing và tiếng Anh THCS, nhận dạy thêm SAT Math, Toán và Vật lý.',
+        focus: 'IELTS chuyên sâu Writing, SAT Math, Toán, Vật lý, Tiếng Anh THCS',
+        highlights: ['Thủ khoa đầu vào Trí tuệ Nhân tạo, Bách khoa × UTS', 'Cựu học sinh chuyên Lý, Phổ thông Năng khiếu', 'Đang kèm 1 kèm 1 IELTS Writing từ 09/2025'],
+        education: [
+          { title: 'Đại học Bách khoa – ĐHQG TP.HCM (HCMUT)', text: 'Cử nhân Trí tuệ Nhân tạo, chương trình liên kết với University of Technology Sydney (Úc), từ 2026. Thủ khoa đầu vào: 99.28/100' },
+          { title: 'Trường Phổ thông Năng khiếu – ĐHQG TP.HCM', text: '2023–2026. Lớp chuyên Vật lý, GPA lớp 12: 9.8/10' },
+        ],
+        achievements: [
+          'Thủ khoa đầu vào ngành Trí tuệ Nhân tạo, Đại học Bách khoa × UTS, năm 2026',
+          'IELTS Academic 8.0',
+          'SAT 1560/1600',
+          'Đánh giá năng lực ĐHQG-HCM 1008/1200',
+          'Top 7 chuyên Vật lý, Top 12 toàn thành phố, kỳ thi tuyển sinh lớp 10 TP.HCM năm 2023',
+          'Thư mời từ National University of Singapore (NUS College) và University of Technology Sydney',
+        ],
+        volunteering: [
+          { title: 'The Gifted Battlefield, nhóm chuyên Vật lý, 07/2023–09/2025', text: 'Đồng tổ chức kỳ thi thử miễn phí vào lớp 10 cho hơn 200 học sinh lớp 9. Tổ chức workshop, mentoring, tư vấn cho hơn 400 học sinh mỗi năm.' },
+          { title: 'Founder Tí Hon Project, từ 06/2025', text: 'Dẫn dắt nhóm 10 người, gây quỹ hơn 25 triệu đồng cho trẻ khiếm thị.' },
+          { title: 'Tình nguyện hè 2025', text: 'Tổ chức tour di tích lịch sử, gây quỹ hơn 10 triệu đồng cho trẻ em khó khăn.' },
+        ],
+        projects: [
+          { title: 'PRISE, thực tập nghiên cứu tại Đại học Bách khoa, 06/2024–09/2024', text: 'Trưởng nhóm 3 người thiết kế, mô phỏng bộ ALU. Đồng tổ chức 8 workshop cho hơn 300 học sinh.' },
+        ],
+        skills: ['Tiếng Anh học thuật C1', 'Chấm chữa Writing theo tiêu chí IELTS', 'Soạn tài liệu bằng LaTeX', 'Thiết kế học liệu trực quan', 'Đứng lớp và dẫn workshop'],
+        strengths: ['IELTS 4 kỹ năng', 'IELTS Writing', 'SAT Math', 'Toán THCS và THPT', 'Vật lý', 'Tiếng Anh THCS'],
+        philosophy: [
+          'Hiểu bản chất: giải thích vì sao đúng, vì sao sai thay vì học thuộc mẫu.',
+          'Cá nhân hóa: điều chỉnh nội dung theo trình độ, mục tiêu và tốc độ tiếp thu.',
+          'Tự học bền vững: sổ lỗi sai và checklist để học sinh tự sửa bài.',
+        ],
+        teaches: { math: 'SAT Math, THCS và THPT', physics: 'Nền tảng chuyên Lý', english: 'IELTS, tiếng Anh THCS' },
+        experience: [
+          { title: 'IELTS Writing, 1 kèm 1, từ 09/2025', text: 'Chấm chữa Task 1 và Task 2 theo 4 tiêu chí chấm IELTS, chỉ rõ lỗi làm mất điểm. Hướng dẫn lập dàn ý, phát triển luận điểm, xây kho cấu trúc câu và từ vựng theo chủ đề.' },
+          { title: 'IELTS, 1 kèm 1', text: 'Xây lộ trình theo band mục tiêu, luyện đề sát đề thật và phân tích lỗi sau mỗi buổi.' },
+          { title: 'Tiếng Anh lớp 8, 1 kèm 1', text: 'Củng cố ngữ pháp, từ vựng bám sát chương trình, rèn kỹ năng làm bài kiểm tra và thi học kỳ.' },
+        ],
         cases: [],
       },
     } as Record<PersonKey, PersonText>,
@@ -201,7 +254,7 @@ export const vi = {
         title: 'Lớp, môn và chương trình',
         items: [
           { title: 'D&N Academy nhận học sinh những khối lớp nào?', text: 'Chúng tôi tiếp nhận yêu cầu từ lớp 1 đến lớp 12, gồm chương trình Bộ GD&ĐT, song ngữ và Cambridge. Khối lớp và môn học cụ thể được xác nhận khi trao đổi, để chắc chắn gia sư có chuyên môn phù hợp với nhu cầu của học sinh.' },
-          { title: 'Gia sư dạy những môn nào?', text: 'Toán, Vật lý, Hóa học, Sinh học, Tiếng Anh, Tin học, lập trình, Business và tư duy logic, theo chương trình Bộ GD&ĐT, song ngữ hoặc Cambridge. Mỗi người chỉ nhận những môn đúng chuyên môn của mình, nên môn học cụ thể được xác nhận khi trao đổi, tùy cả vào lịch dạy.' },
+          { title: 'Gia sư dạy những môn nào?', text: 'Toán, Vật lý, Hóa học, Sinh học, Tiếng Anh, Tin học, lập trình, Business và tư duy logic, theo chương trình Bộ GD&ĐT, song ngữ hoặc Cambridge. Ngoài ra có luyện IELTS và SAT Math. Mỗi người chỉ nhận những môn đúng chuyên môn của mình, nên môn học cụ thể được xác nhận khi trao đổi, tùy cả vào lịch dạy.' },
           { title: 'D&N Academy có nhận học sinh Vinschool không?', text: 'Có. Học sinh Vinschool là nhóm chúng tôi ưu tiên đồng hành. Nguyễn Tấn Đạt từng học tại THPT Vinschool Central Park nên hiểu nhịp học và áp lực kiểm tra của các em. D&N Academy là đội ngũ độc lập, không trực thuộc Vinschool.' },
           { title: 'Nhận lớp ở những khu vực nào?', text: 'Vinhomes Central Park, Vinhomes Golden River và các khu vực lân cận gồm Quận 1, Quận 2, Quận 4 và Bình Thạnh. Hiện chúng tôi chưa nhận lớp ngoài những khu vực này. Lịch cụ thể tùy vị trí và thời gian của gia sư.' },
           { title: 'Có hỗ trợ chương trình Cambridge Primary và Lower Secondary không?', text: 'Có. Ở hai cấp này, chúng tôi tập trung vào nền tảng Toán, thuật ngữ học thuật tiếng Anh và thói quen học tập, để học sinh sẵn sàng cho IGCSE. Nội dung cụ thể sẽ được trao đổi theo chương trình ở trường của con.' },
@@ -213,7 +266,7 @@ export const vi = {
         title: 'Cách học và gia sư',
         items: [
           { title: 'Một quá trình học diễn ra ra sao?', text: 'Gia sư tìm hiểu nền tảng và thói quen học của em, lập lộ trình riêng, rồi vừa giảng vừa luyện. Sau mỗi giai đoạn, hai bên nhìn lại lỗi sai để điều chỉnh. Mục tiêu là em tự học được và cần gia sư ít dần.' },
-          { title: 'Có thể lựa chọn gia sư không?', text: 'Có. Trong biểu mẫu đăng ký, phụ huynh và học sinh có thể chọn Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên hoặc nhờ tư vấn. Nếu môn học hợp với người còn lại hơn, chúng tôi sẽ nói rõ lý do để gia đình quyết định.' },
+          { title: 'Có thể lựa chọn gia sư không?', text: 'Có. Trong biểu mẫu đăng ký, phụ huynh và học sinh có thể chọn Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên, Nguyễn Gia Ngân hoặc nhờ tư vấn. Nếu môn học hợp với người khác hơn, chúng tôi sẽ nói rõ lý do để gia đình quyết định.' },
           { title: 'D&N Academy có nhận dạy online không?', text: 'Có. Học online phù hợp khi học sinh trong khu vực nhận lớp cần lịch linh hoạt hơn. Trong hồ sơ của Tấn Đạt có trường hợp học sinh Vật lý lớp 9 học hoàn toàn online.' },
           { title: 'Phụ huynh có thể theo dõi tiến độ của học sinh không?', text: 'Có. Gia sư trao đổi với phụ huynh về nội dung đã học, phần con còn yếu và hướng tiếp theo. Cách thức và tần suất trao đổi được thống nhất từ đầu theo mong muốn của gia đình.' },
           { title: 'D&N Academy có cam kết điểm số không?', text: 'Không. Điểm số phụ thuộc vào nền tảng, thời gian, sự nỗ lực của học sinh và đề thi, nên một lời cam kết sẽ thiếu trung thực. Điều chúng tôi có thể làm là dạy đúng phần con cần, theo sát quá trình và nói thật về tiến độ.' },

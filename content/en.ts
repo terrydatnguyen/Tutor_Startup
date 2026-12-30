@@ -6,7 +6,7 @@ export const en: Content = {
       title: 'D&N Academy – One-to-one tutoring for Vinhomes Central Park and Golden River students',
       description: 'One-to-one tutoring from Grade 1 to Grade 12 for the Vietnamese national, bilingual and Cambridge curricula. Lessons in Vinhomes Central Park, Golden River, District 1, District 2, District 4 and Bình Thạnh.',
     },
-    records: { title: 'Tutor records', description: 'Education, scores, scholarships and teaching experience of Nguyễn Tấn Đạt and Huỳnh Lâm Nguyên.' },
+    records: { title: 'Tutor records', description: 'Education, scores, scholarships and teaching experience of Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên and Nguyễn Gia Ngân.' },
     story: { title: 'The story of Đạt and Nguyên', description: 'One from Vinschool, one from VAS and Cambridge: the story of the two founders of D&N Academy.' },
     faq: { title: 'Questions and answers', description: 'Answers about grade levels, curricula, lessons, fees and registration at D&N Academy.' },
     privacy: { title: 'Privacy policy', description: 'How D&N Academy collects, uses and protects registration details.' },
@@ -86,12 +86,13 @@ export const en: Content = {
   },
 
   people: {
-    records: { exam: 'National exam score', teaching: 'Teaching experience', unlisted: 'Unlisted' },
+    records: { founder: 'Co-founder', tutor: 'Tutor', focus: 'Teaches', highlights: 'Worth knowing', all: 'All records' },
+    scores: { ielts: 'IELTS', sat: 'SAT', aptitude: 'VNU-HCM test', gpa: 'School GPA', exam: 'National exam' },
     registerWith: 'with',
     placeholder: 'Portrait to be added',
     headings: {
       cambridge: 'Cambridge',
-      ielts: 'IELTS Overall', gpa: 'Average high school GPA', gpaYears: 'Average for each year', grade: 'Grade', exam: 'National High School Graduation Exam', total: 'Total of three subjects',
+      gpaYears: 'Average for each year', grade: 'Grade', exam: 'National High School Graduation Exam',
       scholarships: 'University scholarships', education: 'Education', achievements: 'Academic achievements', teaching: 'Teaching experience',
       volunteering: 'Volunteering and community', projects: 'Technology projects', skills: 'Skills', philosophy: 'Teaching philosophy',
       strengths: 'Can teach', strengthsNote: 'Exact subjects and schedule are confirmed when we talk.',
@@ -103,6 +104,8 @@ export const en: Content = {
         role: 'Co-founder | STEM & Academic Mentor',
         born: 'Born in 2008',
         summary: 'A former Vinschool Central Park student, strong in mathematics, physics and programming. Has tutored one-to-one both online and in person.',
+        focus: 'Mathematics, Physics, Computer Science, programming and logic, national curriculum',
+        highlights: ['Former Vinschool Central Park student', 'Has tutored Grade 7 Maths and Grade 9 Physics', '100% scholarships from VGU and UEF'],
         education: [
           { title: 'Ho Chi Minh City University of Technology (HCMUT), VNU-HCM', text: 'Computer Science – Artificial Intelligence' },
           { title: 'RAISE Lab – Responsible AI & Software Engineering Lab', text: 'Member of Dr. Lê Xuân Bách’s research group' },
@@ -133,6 +136,7 @@ export const en: Content = {
           math: 'National curriculum, Grades 1 to 12', physics: 'National curriculum, Grades 6 to 12', 'computer-science': 'National curriculum, Grades 6 to 12',
           programming: 'Python, C/C++, Java', logic: 'Grades 1 to 9',
         },
+        experience: [],
         cases: [
           { subject: 'Grade 7 Mathematics', format: 'One-to-one, in person', duration: '6 months', before: '6.0+', after: '9.0+', text: 'Rebuilding foundations, planning revision and practising mathematical reasoning level by level.' },
           { subject: 'Grade 9 Physics', format: 'One-to-one, online', duration: '3 months', before: '7.0', after: '9.0+', text: 'Organizing knowledge, understanding what formulas mean and forming a reliable way to solve problems.' },
@@ -144,6 +148,8 @@ export const en: Content = {
         role: 'Co-founder | Cambridge & Academic Mentor',
         born: '',
         summary: 'Twelve years at VAS, combining the Vietnamese and Cambridge programs. Strong in mathematics, chemistry, English and academic communication.',
+        focus: 'Maths, Chemistry, English, Biology, Computer Science, Business, bilingual and Cambridge',
+        highlights: ['12 years of Vietnamese and Cambridge programs at VAS', '5 A* at IGCSE; 1 A* and 2 A at A-Level', 'TEDxUIT HCM 2026 speaker'],
         education: [
           { title: 'Ho Chi Minh City University of Technology (HCMUT), VNU-HCM', text: 'Computer Science – Artificial Intelligence, 2024–2028. GPA 3.3/4.0' },
           { title: 'Vietnam Australia International School (VAS)', text: '2012–2024. Completed the Vietnamese general education program combined with the Cambridge international program' },
@@ -161,6 +167,50 @@ export const en: Content = {
           math: 'Bilingual, Cambridge Primary to A-Level', chemistry: 'National, bilingual, IGCSE, A-Level', english: 'National, bilingual, IGCSE',
           biology: 'IGCSE', 'computer-science': 'IGCSE', business: 'A-Level',
         },
+        experience: [],
+        cases: [],
+      },
+      ngan: {
+        name: 'Nguyễn Gia Ngân',
+        shortName: 'Gia Ngân',
+        role: 'Tutor | IELTS, SAT Math, Mathematics and Physics',
+        born: 'Born in 2008',
+        summary: 'Top entrant in Artificial Intelligence, in the joint program of HCMUT and UTS. Tutors IELTS one-to-one with a focus on Writing, and lower secondary English. Also takes SAT Math, Mathematics and Physics.',
+        focus: 'IELTS with a focus on Writing, SAT Math, Mathematics, Physics, lower secondary English',
+        highlights: ['Top entrant in Artificial Intelligence, HCMUT × UTS', 'Physics major at the High School for the Gifted', 'Tutoring IELTS Writing one-to-one since 09/2025'],
+        education: [
+          { title: 'Ho Chi Minh City University of Technology (HCMUT), VNU-HCM', text: 'Bachelor of Artificial Intelligence, joint program with the University of Technology Sydney (Australia), from 2026. Top entrant: 99.28/100' },
+          { title: 'High School for the Gifted (PTNK), VNU-HCM', text: '2023–2026. Specialized Physics class, Grade 12 GPA: 9.8/10' },
+        ],
+        achievements: [
+          'Top entrant in Artificial Intelligence, HCMUT × UTS, 2026',
+          'IELTS Academic 8.0',
+          'SAT 1560/1600',
+          'VNU-HCM competency assessment 1008/1200',
+          'Top 7 in specialized Physics and Top 12 citywide, Ho Chi Minh City Grade 10 entrance exam, 2023',
+          'Offers from the National University of Singapore (NUS College) and the University of Technology Sydney',
+        ],
+        volunteering: [
+          { title: 'The Gifted Battlefield, Physics team, 07/2023–09/2025', text: 'Co-organized a free Grade 10 mock entrance exam for more than 200 Grade 9 students. Ran workshops, mentoring and advice for more than 400 students a year.' },
+          { title: 'Founder of Tí Hon Project, since 06/2025', text: 'Leads a team of 10 that has raised more than 25 million VND for visually impaired children.' },
+          { title: 'Summer volunteering 2025', text: 'Organized tours of historical sites and raised more than 10 million VND for children in need.' },
+        ],
+        projects: [
+          { title: 'PRISE research internship at HCMUT, 06/2024–09/2024', text: 'Led a team of 3 to design and simulate an ALU. Co-organized 8 workshops for more than 300 students.' },
+        ],
+        skills: ['C1 academic English', 'Marking Writing against the IELTS criteria', 'Writing materials in LaTeX', 'Visual learning materials', 'Classroom teaching and workshops'],
+        strengths: ['IELTS, all four skills', 'IELTS Writing', 'SAT Math', 'Mathematics, Grades 6 to 12', 'Physics', 'Lower secondary English'],
+        philosophy: [
+          'Understand the essence: explain why an answer is right or wrong instead of memorizing patterns.',
+          'Make it personal: adjust the content to the student’s level, goals and pace.',
+          'Study independently for good: an error log and a checklist so students can correct their own work.',
+        ],
+        teaches: { math: 'SAT Math, Grades 6 to 12', physics: 'Specialized Physics background', english: 'IELTS, Grades 6 to 9' },
+        experience: [
+          { title: 'IELTS Writing, one-to-one, since 09/2025', text: 'Marks Task 1 and Task 2 against the four IELTS criteria and shows which mistakes cost points. Teaches outlining and developing arguments, and builds sentence patterns and vocabulary by topic.' },
+          { title: 'IELTS, one-to-one', text: 'Plans around the target band, practises with realistic tests and reviews mistakes after every lesson.' },
+          { title: 'Grade 8 English, one-to-one', text: 'Strengthens the grammar and vocabulary of the school program and practises for tests and term exams.' },
+        ],
         cases: [],
       },
     },
@@ -180,7 +230,7 @@ export const en: Content = {
         title: 'Grades, subjects and curricula',
         items: [
           { title: 'Which grades does D&N Academy accept?', text: 'We take requests from Grade 1 to Grade 12, covering the Vietnamese national, bilingual and Cambridge curricula. The exact grade and subject are confirmed when we talk, so we can be sure the tutor has the right expertise.' },
-          { title: 'Which subjects do you teach?', text: 'Mathematics, Physics, Chemistry, Biology, English, Computer Science, programming, Business and logical thinking, for the Vietnamese national, bilingual or Cambridge curriculum. Each tutor only takes subjects within their own expertise, so the exact subject is confirmed when we talk and also depends on the schedule.' },
+          { title: 'Which subjects do you teach?', text: 'Mathematics, Physics, Chemistry, Biology, English, Computer Science, programming, Business and logical thinking, for the Vietnamese national, bilingual or Cambridge curriculum. We also prepare students for IELTS and SAT Math. Each tutor only takes subjects within their own expertise, so the exact subject is confirmed when we talk and also depends on the schedule.' },
           { title: 'Do you accept Vinschool students?', text: 'Yes. Vinschool students are a priority for us. Nguyễn Tấn Đạt studied at Vinschool Central Park High School and knows the pace and the test pressure. D&N Academy is an independent team and is not part of Vinschool.' },
           { title: 'Which areas do you teach in?', text: 'Vinhomes Central Park, Vinhomes Golden River and the areas nearby: District 1, District 2, District 4 and Bình Thạnh. For now we do not take students outside these areas. The exact schedule depends on location and the tutor’s time.' },
           { title: 'Do you support Cambridge Primary and Lower Secondary?', text: 'Yes. At these levels we focus on mathematics foundations, academic English terms and study habits, so students are ready for IGCSE. Content is agreed around your child’s school program.' },
@@ -192,7 +242,7 @@ export const en: Content = {
         title: 'Lessons and tutors',
         items: [
           { title: 'What does the learning process look like?', text: 'The tutor finds out about the student’s foundations and study habits, sets a personal plan, then combines explanation with practice. After each stage they look back at the mistakes together and adjust. The goal is a student who can study independently and needs the tutor less and less.' },
-          { title: 'Can we choose the tutor?', text: 'Yes. In the form you can choose Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên, or ask for advice. If the other tutor suits the subject better, we will explain why and let your family decide.' },
+          { title: 'Can we choose the tutor?', text: 'Yes. In the form you can choose Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên, Nguyễn Gia Ngân, or ask for advice. If another tutor suits the subject better, we will explain why and let your family decide.' },
           { title: 'Do you teach online?', text: 'Yes. Online lessons suit students within our teaching areas who need a more flexible schedule. One of the cases in Tấn Đạt’s record, Grade 9 Physics, was taught entirely online.' },
           { title: 'Can parents follow the student’s progress?', text: 'Yes. The tutor talks with parents about what has been covered, what is still weak and what comes next. How and how often is agreed at the start, based on what your family prefers.' },
           { title: 'Do you guarantee grades?', text: 'No. Grades depend on foundations, time, the student’s effort and the exam itself, so a guarantee would not be honest. What we can do is teach what your child actually needs, follow the process closely and be truthful about progress.' },
@@ -249,7 +299,7 @@ export const en: Content = {
         'computer-science': 'Computer Science', programming: 'Programming', business: 'Business Studies', logic: 'Logical Thinking',
         science: 'Science', other: 'Other subject',
       },
-      tutor: { dat: 'Nguyễn Tấn Đạt', nguyen: 'Huỳnh Lâm Nguyên', advise: 'Please advise' },
+      tutor: { dat: 'Nguyễn Tấn Đạt', nguyen: 'Huỳnh Lâm Nguyên', ngan: 'Nguyễn Gia Ngân', advise: 'Please advise' },
       mode: { offline: 'In person', online: 'Online', flexible: 'Flexible' },
       goal: {
         foundation: 'Strengthen foundations', grades: 'Improve grades', 'catch-up': 'Catch up after falling behind', advance: 'Advanced study',

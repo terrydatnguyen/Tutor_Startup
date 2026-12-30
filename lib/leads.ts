@@ -11,7 +11,7 @@ export type Lead = Omit<LeadData, 'guardianPermission' | 'consent'> & {
   id: string;
   createdAt: number;
   status: Status;
-  assignedTutor: 'dat' | 'nguyen' | '';
+  assignedTutor: Exclude<Tutor, 'advise'> | '';
   lang: string;
 };
 export type LeadFilters = {

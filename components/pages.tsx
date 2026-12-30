@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Content } from '@/content';
 import { facts, founderKeys, personKeys, tutorKeys, type PersonKey } from '@/content/facts';
 import { publicContacts } from '@/lib/contact';
-import { href, type Lang } from '@/lib/routes';
+import { href, personHref, type Lang } from '@/lib/routes';
 import { RiverMap } from './map';
 import { Arrow, Tick } from './marks';
 import { MotionToggle } from './motion';
@@ -59,52 +59,54 @@ export function Home({ t, lang }: PageProps) {
 
 function PersonCard({ t, lang, person }: PageProps & { person: PersonKey }) {
   const { name, summary } = t.people.list[person];
-  const { ielts, gpaAverage, examTotal } = facts[person];
-  const h = t.people.headings;
   return (
-    <Link className={`card who-${person}`} href={`${href(lang, 'records')}#${person}`}>
+    <Link className={`card who-${person}`} href={personHref(lang, person)}>
       <Portrait t={t} person={person} />
-      <h3>{name}</h3>
-      <p>{summary}</p>
-      <dl className="scores">
-        {ielts && <div><dt>IELTS</dt><dd>{ielts}</dd></div>}
-        {gpaAverage && <div><dt>{h.gpa}</dt><dd>{gpaAverage}</dd></div>}
-        {examTotal && <div><dt>{h.total}</dt><dd>{examTotal}<small>/30</small></dd></div>}
-      </dl>
-      <span className="more-link">{t.team.open}<Arrow /></span>
+      <div>
+        <h3>{name}</h3>
+        <p>{summary}</p>
+        <Scores t={t} person={person} />
+        <span className="more-link">{t.team.open}<Arrow /></span>
+      </div>
     </Link>
   );
 }
 
-/** Everyone as a playing card, founders first: the picture and name on one side, three facts on the other. */
+/** The three scores to show first. */
+function Scores({ t, person }: { t: Content; person: PersonKey }) {
+  const { ielts, sat, aptitude, gpaAverage, examTotal } = facts[person];
+  const label = t.people.scores;
+  const rows: [string, string | undefined, number?][] = [
+    [label.ielts, ielts], [label.sat, sat, 1600], [label.aptitude, aptitude, 1200], [label.gpa, gpaAverage, 10], [label.exam, examTotal, 30],
+  ];
+  return <dl className="scores">{rows.filter((row) => row[1]).slice(0, 3).map(([name, score, max]) => <div key={name}><dt>{name}</dt><dd>{score}{max && <small>/{max}</small>}</dd></div>)}</dl>;
+}
+
+/** Everyone as a playing card, founders first: the picture and name on one side, what a parent asks first on the other. */
 export function Records({ t, lang }: PageProps) {
-  const { records, headings } = t.people;
-  const yearFormat = new Intl.NumberFormat(lang, { style: 'unit', unit: 'year', unitDisplay: 'long' });
+  const { records } = t.people;
   return (
     <>
       <SkyHead title={t.meta.records.title} />
       <div className="tutor-room"><ul className="container tutor-deck">
         {personKeys.map((person) => {
-          const { name, shortName, skills } = t.people.list[person];
-          const { examTotal, minimumTeachingYears } = facts[person];
-          const row = (label: string, value: ReactNode, words?: boolean) => (
-            <div className={words ? 'words' : undefined}><dt>{label}</dt><dd className={value ? undefined : 'unlisted'}>{value || records.unlisted}</dd></div>
-          );
+          const { name, shortName, focus, highlights } = t.people.list[person];
           return (
-            <TutorRecord key={person} person={person} name={name} openLabel={t.team.open} closeLabel={t.form.close} corner={<CardCorner name={name} />}
+            <TutorRecord key={person} person={person} page={personHref(lang, person)} name={name} openLabel={t.team.open} closeLabel={t.form.close} corner={<CardCorner name={name} />}
               front={
                 <div className="tutor-front">
                   <Portrait t={t} person={person} />
-                  <h2>{name}</h2>
+                  <div className="tutor-name"><h2>{name}</h2><p>{founderKeys.includes(person) ? records.founder : records.tutor}</p></div>
+                  <div className="tutor-tap"><Scores t={t} person={person} /><span className="more-link">{t.team.open}<Arrow /></span></div>
                 </div>
               }
               back={
                 <div className="tutor-back">
-                  <dl>
-                    {row(records.exam, examTotal && <>{examTotal}<small>/30</small></>)}
-                    {row(records.teaching, minimumTeachingYears != null && `≥ ${yearFormat.format(minimumTeachingYears)}`)}
-                    {row(headings.skills, skills.join(', '), true)}
-                  </dl>
+                  <div>
+                    <Scores t={t} person={person} />
+                    <section><h3>{records.focus}</h3><p>{focus}</p></section>
+                    <section><h3>{records.highlights}</h3><ul>{highlights.map((item) => <li key={item}><Tick />{item}</li>)}</ul></section>
+                  </div>
                   <span className="more-link">{t.team.open}<Arrow /></span>
                 </div>
               }
@@ -116,6 +118,20 @@ export function Records({ t, lang }: PageProps) {
         })}
       </ul></div>
     </>
+  );
+}
+
+/** One person's own page, with the same record as the card. */
+export function Record({ t, lang, person }: PageProps & { person: PersonKey }) {
+  const { records, registerWith, list } = t.people;
+  return (
+    <section className={`record who-${person}`}>
+      <div className="container">
+        <Link className="more-link back" href={href(lang, 'records')}><Arrow />{records.all}</Link>
+        <div className="record-sheet"><Resume t={t} person={person} page /></div>
+        <RegisterButton prefill={{ tutor: person }}>{t.hero.cta}<span className="sr-only"> {registerWith} {list[person].shortName}</span></RegisterButton>
+      </div>
+    </section>
   );
 }
 
@@ -175,7 +191,7 @@ function SkyHead({ title, text, planes, children }: { title: string; text?: stri
 
 function Portrait({ t, person }: { t: Content; person: PersonKey }) {
   const src = facts[person].portrait;
-  if (src) return <div className="portrait"><img src={src} alt={t.people.list[person].name} width={720} height={840} /></div>;
+  if (src) return <div className="portrait"><img src={src} alt={t.people.list[person].name} width={960} height={1200} /></div>;
   return (
     <div className="portrait">
       <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -194,10 +210,11 @@ const Chips = ({ items }: { items: string[] }) => <ul className="chips">{items.m
 const Block = ({ title, size, children }: { title: string; size?: 'full'; children: ReactNode }) => <section className={size}><h3>{title}</h3>{children}</section>;
 
 /** One person's record. Sections without content are left out, so a new tutor can start with only a few facts. */
-function Resume({ t, person }: { t: Content; person: PersonKey }) {
+function Resume({ t, person, page }: { t: Content; person: PersonKey; page?: boolean }) {
+  const Name = page ? 'h1' : 'h2';
   const text = t.people.list[person];
   const h = t.people.headings;
-  const { ielts, gpa, gpaAverage, exam, examTotal, aLevel, igcse, scholarships } = facts[person];
+  const { gpa, exam, aLevel, igcse, scholarships } = facts[person];
   const grades = (title: string, rows: [string, string][]) => (
     <div><h4>{title}</h4><ul className="grades">{rows.map(([subject, grade]) => <li key={subject} data-grade={grade}><strong>{grade}</strong>{subject}</li>)}</ul></div>
   );
@@ -206,15 +223,11 @@ function Resume({ t, person }: { t: Content; person: PersonKey }) {
       <header>
         <Portrait t={t} person={person} />
         <div>
-          <h2 id={`profile-${person}`}>{text.name}</h2>
+          <Name id={`profile-${person}`}>{text.name}</Name>
           <p className="role">{text.role}{text.born && <><br />{text.born}</>}</p>
           <p>{text.summary}</p>
         </div>
-        <dl className="scores">
-          {ielts && <div><dt>{h.ielts}</dt><dd>{ielts}</dd></div>}
-          {gpaAverage && <div><dt>{h.gpa}</dt><dd>{gpaAverage}<small>/10</small></dd></div>}
-          {examTotal && <div><dt>{h.exam}</dt><dd>{examTotal}<small>/30</small></dd></div>}
-        </dl>
+        <Scores t={t} person={person} />
       </header>
 
       <div className="resume-body">
@@ -228,6 +241,7 @@ function Resume({ t, person }: { t: Content; person: PersonKey }) {
           </Block>
         )}
         {(aLevel || igcse) && <Block title={h.cambridge} size="full"><div className="boards">{aLevel && grades('A-Level', aLevel)}{igcse && grades('IGCSE', igcse)}</div></Block>}
+        {text.experience.length > 0 && <Block title={h.teaching} size="full"><Rows items={text.experience} /></Block>}
         {text.cases.length > 0 && (
           <Block title={h.teaching} size="full">
             <ul className="cases">

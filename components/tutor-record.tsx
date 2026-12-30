@@ -5,11 +5,16 @@ import { flushSync } from 'react-dom';
 
 const flight = { duration: 850, easing: 'cubic-bezier(.5,.05,.2,1)' };
 
-/** A playing card: it turns over to show three facts, then flies to the middle of the screen, turning and growing into the full record. */
+/**
+ * A playing card. With a mouse it turns over to show the main facts; on touch screens its front carries them instead.
+ * One click or tap sends it to the middle of the screen, turning and growing into the full record.
+ */
 export function TutorRecord({
-  person, name, openLabel, closeLabel, front, back, corner, action, children,
+  person, page, name, openLabel, closeLabel, front, back, corner, action, children,
 }: {
   person: string;
+  /** The person's own page: where the card leads when scripts are missing, and what opens in a new tab. */
+  page: string;
   name: string;
   openLabel: string;
   closeLabel: string;
@@ -25,10 +30,7 @@ export function TutorRecord({
   const reverse = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const motion = useRef<Animation>(null);
-  /** Turned by a tap, or held on its back while the record is open, so that the flight starts and lands on the same face. */
-  const [turned, setTurned] = useState(false);
   const [away, setAway] = useState(false);
-  const pointer = useRef('');
   const byKeyboard = useRef(false);
   const hash = `#${person}`;
 
@@ -53,7 +55,6 @@ export function TutorRecord({
     delete panel.dataset.closing;
     panel.showModal();
     scroller.current!.scrollTop = 0;
-    setTurned(true);
     setAway(true);
     if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     motion.current = sheet.current!.animate(
@@ -91,24 +92,10 @@ export function TutorRecord({
     return () => window.removeEventListener('hashchange', syncHash);
   }, [hash, open]);
 
-  // A card turned by a tap turns back when something else is tapped.
-  useEffect(() => {
-    if (!turned || away) return;
-    function turnBack(event: PointerEvent) {
-      if (!card.current?.contains(event.target as Node)) setTurned(false);
-    }
-    document.addEventListener('pointerdown', turnBack);
-    return () => document.removeEventListener('pointerdown', turnBack);
-  }, [turned, away]);
-
   function showProfile(event: MouseEvent<HTMLAnchorElement>) {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     byKeyboard.current = event.detail === 0;
-    const tapped = pointer.current === 'touch';
-    pointer.current = '';
-    // Without hover, the first tap turns the card and the second opens it.
-    if (tapped && !turned) return setTurned(true);
     window.history.replaceState(null, '', hash);
     open(true);
   }
@@ -117,7 +104,7 @@ export function TutorRecord({
     motion.current?.cancel();
     motion.current = null;
     // A hidden link cannot take focus, so the card has to be back on the table first.
-    flushSync(() => { setAway(false); setTurned(false); });
+    flushSync(() => setAway(false));
     card.current?.focus({ preventScroll: true, focusVisible: byKeyboard.current } as FocusOptions);
     if (window.location.hash === hash) {
       window.history.replaceState(null, '', window.location.pathname + window.location.search);
@@ -130,13 +117,11 @@ export function TutorRecord({
         ref={card}
         id={person}
         className="tutor-card"
-        href={hash}
+        href={page}
         aria-label={`${openLabel}: ${name}`}
         aria-describedby={`stats-${person}`}
         aria-haspopup="dialog"
-        data-turned={turned || undefined}
         data-away={away || undefined}
-        onPointerDown={(event) => { pointer.current = event.pointerType; }}
         onClick={showProfile}
       >
         <div className="tutor-turn">
@@ -163,7 +148,7 @@ export function TutorRecord({
             <div ref={scroller} className="tutor-scroll" tabIndex={0} role="region" aria-labelledby={`profile-${person}`}>{children}</div>
             <div className="tutor-sheet-end">{action}{corner}</div>
           </div>
-          <div ref={reverse} className="tutor-sheet-back" aria-hidden="true">{back}</div>
+          <div ref={reverse} className="tutor-sheet-back" aria-hidden="true">{front}{back}</div>
         </div>
       </dialog>
     </li>

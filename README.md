@@ -41,9 +41,10 @@ Thêm một mục mới ở `vi.ts` mà quên dịch trong `en.ts` thì `npm run
 Ví dụ thêm người có mã `an`. Người này hiện ở trang chủ và trang hồ sơ trong nhóm gia sư, tách với hai founder.
 
 1. `content/facts.ts`: thêm `'an'` vào `PersonKey` và `tutorKeys`, rồi thêm điểm số, học bổng vào `facts`. Mục nào không có thì bỏ trống, trang tự ẩn mục đó.
-2. `content/vi.ts` và `content/en.ts`: thêm `an` vào `people.list` theo mẫu của người trước. `teaches` quyết định tên người đó hiện ở môn nào trên trang chủ.
+2. `content/vi.ts` và `content/en.ts`: thêm `an` vào `people.list` theo mẫu của người trước. `teaches` quyết định tên người đó hiện ở môn nào trên trang chủ. `focus` và `highlights` (tối đa ba ý ngắn) hiện ở mặt sau của thẻ.
 3. `lib/lead.ts` (`tutors`), `lib/labels.ts` (`tutorLabels`) và `form.options.tutor` trong `content/en.ts`: thêm `an` để phụ huynh chọn được trong biểu mẫu.
 4. `app/site.css`: chọn màu cho `.who-an` và `.plane-an`, chép từ `.who-dat` và `.plane-dat`.
+5. Ảnh chân dung: tỉ lệ 4:5, nền trong suốt, đặt ở `public/images/an.webp` rồi ghi đường dẫn vào `portrait` trong `content/facts.ts`. Chưa có ảnh thì để `null`.
 
 `npm run typecheck` sẽ báo nếu còn thiếu ở bước 1 đến 3.
 

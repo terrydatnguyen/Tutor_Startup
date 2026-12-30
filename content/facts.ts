@@ -1,24 +1,27 @@
 // Confirmed facts that do not change between languages. Edit scores here, once.
 import type { Subject } from '@/lib/lead';
 
-export type PersonKey = 'dat' | 'nguyen';
+export type PersonKey = 'dat' | 'nguyen' | 'ngan';
 
 /** Who appears on the website, in this order. To add a tutor who is not a founder, see "Thêm gia sư" in README.md. */
 export const founderKeys: PersonKey[] = ['dat', 'nguyen'];
-export const tutorKeys: PersonKey[] = [];
+export const tutorKeys: PersonKey[] = ['ngan'];
 export const personKeys = [...founderKeys, ...tutorKeys];
+export const isPerson = (value: string | undefined): value is PersonKey => (personKeys as (string | undefined)[]).includes(value);
 
 export type Facts = {
-  /** Put a real portrait in public/images and set its path here, e.g. '/images/dat.jpg'. Until then a labelled placeholder shows. */
+  /** A real portrait in public/images, 4:5 with a transparent background. While null, a labelled placeholder shows. */
   portrait: string | null;
   ielts?: string;
+  /** Out of 1600. */
+  sat?: string;
+  /** VNU-HCM competency assessment (ĐGNL), out of 1200. */
+  aptitude?: string;
   /** Yearly averages for grades 10, 11 and 12. */
   gpa?: number[];
   gpaAverage?: string;
   exam?: [Subject, string][];
   examTotal?: string;
-  /** Confirmed lower bound when total time teaching is unavailable. */
-  minimumTeachingYears?: number;
   aLevel?: [string, string][];
   igcse?: [string, string][];
   scholarships: { school: string; percent: number }[];
@@ -26,13 +29,12 @@ export type Facts = {
 
 export const facts: Record<PersonKey, Facts> = {
   dat: {
-    portrait: null,
+    portrait: '/images/dat.webp',
     ielts: '7.0',
     gpa: [9.2, 9.4, 9.6],
-    gpaAverage: '9.4',
+    gpaAverage: '9.6',
     exam: [['math', '9.0'], ['physics', '8.75'], ['computer-science', '8.5']],
     examTotal: '26.25',
-    minimumTeachingYears: 0.5,
     scholarships: [
       { school: 'Vietnamese-German University (VGU)', percent: 100 },
       { school: 'University of Economics and Finance (UEF)', percent: 100 },
@@ -40,7 +42,7 @@ export const facts: Record<PersonKey, Facts> = {
     ],
   },
   nguyen: {
-    portrait: null,
+    portrait: '/images/nguyen.webp',
     ielts: '7.5',
     gpa: [9.7, 9.7, 9.7],
     gpaAverage: '9.7',
@@ -54,6 +56,17 @@ export const facts: Record<PersonKey, Facts> = {
     scholarships: [
       { school: 'University of Economics and Finance (UEF)', percent: 100 },
       { school: 'RMIT University', percent: 50 },
+    ],
+  },
+  ngan: {
+    portrait: '/images/ngan.webp',
+    ielts: '8.0',
+    sat: '1560',
+    aptitude: '1008',
+    scholarships: [
+      { school: 'Lingnan University, Hong Kong', percent: 100 },
+      { school: 'University of Wollongong, Australia', percent: 30 },
+      { school: 'La Trobe University, Australia', percent: 25 },
     ],
   },
 };

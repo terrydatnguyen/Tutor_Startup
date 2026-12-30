@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { StatusSelect } from '@/components/admin-controls';
+import { personKeys } from '@/content/facts';
 import { requireAdmin } from '@/lib/auth';
 import { formatPhone, formatTime } from '@/lib/format';
 import { curriculumLabels, goalLabels, gradeLabel, modeLabels, registrantLabels, subjectLabels, tutorLabels } from '@/lib/labels';
@@ -57,8 +58,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
               <label>Phân công gia sư
                 <select key={lead.assignedTutor} name="tutor" defaultValue={lead.assignedTutor}>
                   <option value="">Chưa phân công</option>
-                  <option value="dat">{tutorLabels.dat}</option>
-                  <option value="nguyen">{tutorLabels.nguyen}</option>
+                  {personKeys.map((key) => <option key={key} value={key}>{tutorLabels[key]}</option>)}
                 </select>
               </label>
               <button>Lưu</button>

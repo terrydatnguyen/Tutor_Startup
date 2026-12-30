@@ -39,6 +39,7 @@ export const subjectLabels: Record<Subject, string> = {
 export const tutorLabels: Record<Tutor, string> = {
   dat: 'Nguyễn Tấn Đạt',
   nguyen: 'Huỳnh Lâm Nguyên',
+  ngan: 'Nguyễn Gia Ngân',
   advise: 'Cần tư vấn',
 };
 export const modeLabels: Record<Mode, string> = { offline: 'Trực tiếp', online: 'Online', flexible: 'Linh hoạt' };

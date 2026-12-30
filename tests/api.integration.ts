@@ -28,7 +28,8 @@ after(async () => {
   const stopped = new Promise((resolve) => server.once('exit', resolve));
   server.kill();
   await stopped;
-  rmSync(folder, { recursive: true, force: true, maxRetries: 12, retryDelay: 200 });
+  // Windows can hold the database file for a while after the server stops. A leftover temporary folder is not a failed test.
+  try { rmSync(folder, { recursive: true, force: true, maxRetries: 12, retryDelay: 200 }); } catch (error) { console.warn(`Could not remove ${folder}: ${(error as Error).message}`); }
 });
 
 const lead = { registrant: 'parent', name: 'Kiểm thử', phone: '0901234567', grade: '8', curriculum: 'moet', subjects: ['math', 'physics'], consent: true };
