@@ -187,6 +187,7 @@ export const en: Content = {
           'IELTS Academic 8.0',
           'SAT 1560/1600',
           'VNU-HCM competency assessment 1008/1200',
+          'National High School Graduation Exam 27.75/30 in Mathematics, Physics and English',
           'Top 7 in specialized Physics and Top 12 citywide, Ho Chi Minh City Grade 10 entrance exam, 2023',
           'Offers from the National University of Singapore (NUS College) and the University of Technology Sydney',
         ],

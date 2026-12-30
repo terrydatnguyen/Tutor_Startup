@@ -211,6 +211,7 @@ export const vi = {
           'IELTS Academic 8.0',
           'SAT 1560/1600',
           'Đánh giá năng lực ĐHQG-HCM 1008/1200',
+          'Thi tốt nghiệp THPT quốc gia 27.75/30 ba môn Toán, Vật lý, Tiếng Anh',
           'Top 7 chuyên Vật lý, Top 12 toàn thành phố, kỳ thi tuyển sinh lớp 10 TP.HCM năm 2023',
           'Thư mời từ National University of Singapore (NUS College) và University of Technology Sydney',
         ],

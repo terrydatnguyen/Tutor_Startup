@@ -63,6 +63,8 @@ export const facts: Record<PersonKey, Facts> = {
     ielts: '8.0',
     sat: '1560',
     aptitude: '1008',
+    exam: [['math', '9.0'], ['physics', '8.75'], ['english', '10.0']],
+    examTotal: '27.75',
     scholarships: [
       { school: 'Lingnan University, Hong Kong', percent: 100 },
       { school: 'University of Wollongong, Australia', percent: 30 },
