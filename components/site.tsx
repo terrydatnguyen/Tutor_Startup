@@ -85,20 +85,22 @@ export function createPage(lang: Lang) {
       const person = findPerson(lang, slug);
       const key = findPage(lang, slug);
       if (!person && !key) return {};
-      const { meta, people } = content[lang];
+      const { meta, people, slogan } = content[lang];
       const { title, description } = person ? { title: people.list[person].name, description: people.list[person].summary } : meta[key!];
       const path = (to: Lang) => (person ? personHref(to, person) : href(to, key!));
       const fullTitle = key === 'home' ? title : `${title} | D&N Academy`;
+      // Search engines get the descriptive home title; a shared link shows the name and the slogan.
+      const sharedTitle = key === 'home' ? `D&N Academy | ${slogan}` : fullTitle;
       return {
         metadataBase: new URL(siteUrl),
         title: fullTitle,
         description,
         alternates: { canonical: path(lang), languages: { vi: path('vi'), en: path('en'), 'x-default': path('vi') } },
         openGraph: {
-          type: 'website', siteName: 'D&N Academy', title: fullTitle, description, url: path(lang),
+          type: 'website', siteName: 'D&N Academy', title: sharedTitle, description, url: path(lang),
           locale: lang === 'vi' ? 'vi_VN' : 'en_US', images: [{ url: '/og.png', width: 1200, height: 630, alt: 'D&N Academy' }],
         },
-        twitter: { card: 'summary_large_image' },
+        twitter: { card: 'summary_large_image', title: sharedTitle },
       };
     },
   };

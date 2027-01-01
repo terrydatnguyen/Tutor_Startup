@@ -19,7 +19,7 @@ type PersonText = {
 export const vi = {
   meta: {
     home: {
-      title: 'D&N Academy | Vượt qua điểm số. Vượt qua giới hạn.',
+      title: 'D&N Academy | Gia sư 1 kèm 1 tại TP.HCM',
       description: 'Gia sư 1 kèm 1 cho học sinh lớp 1 đến lớp 12 tại TP.HCM, theo chương trình Bộ GD&ĐT, song ngữ và Cambridge. Học trực tiếp hoặc trực tuyến.',
     },
     records: { title: 'Hồ sơ gia sư', description: 'Học vấn, điểm số, học bổng và kinh nghiệm giảng dạy của Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên và Nguyễn Gia Ngân.' },

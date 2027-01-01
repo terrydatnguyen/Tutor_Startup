@@ -3,7 +3,7 @@ import type { Content } from './vi';
 export const en: Content = {
   meta: {
     home: {
-      title: 'D&N Academy | Beyond grades. Beyond limits.',
+      title: 'D&N Academy | One-to-one tutoring in Ho Chi Minh City',
       description: 'One-to-one tutoring in Ho Chi Minh City for Grades 1 to 12, covering the Vietnamese national, bilingual and Cambridge curricula. In person or online.',
     },
     records: { title: 'Tutor records', description: 'Education, scores, scholarships and teaching experience of Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên and Nguyễn Gia Ngân.' },
