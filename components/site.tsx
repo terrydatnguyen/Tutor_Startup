@@ -30,7 +30,7 @@ export function SiteLayout({ lang, children }: { lang: Lang; children: ReactNode
       {/* Browser extensions add attributes to <html> and <body> before React starts; only those two are exempt. */}
       <body suppressHydrationWarning>
         <a className="skip" href="#main">{t.ui.skip}</a>
-        <RegisterProvider lang={lang} form={t.form} areas={t.areas} privacyHref={href(lang, 'privacy')}>
+        <RegisterProvider lang={lang} form={t.form} privacyHref={href(lang, 'privacy')}>
           <Header lang={lang} nav={t.nav} ui={t.ui} />
           <main id="main" tabIndex={-1}>{children}</main>
           <Footer t={t} lang={lang} />

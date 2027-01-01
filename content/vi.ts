@@ -1,7 +1,5 @@
-import {
-  areaLabels, curriculumLabels, goalLabels, modeLabels, registrantLabels, subjectLabels, tutorLabels,
-} from '@/lib/labels';
-import type { Curriculum, Goal, LeadErrorCode, Mode, Registrant, Subject, Tutor } from '@/lib/lead';
+import { areaLabels, curriculumLabels, subjectLabels, tutorLabels } from '@/lib/labels';
+import type { Curriculum, LeadErrorCode, Subject, Tutor } from '@/lib/lead';
 import type { PageKey } from '@/lib/routes';
 import type { PersonKey } from './facts';
 
@@ -97,7 +95,7 @@ export const vi = {
   trial: {
     title: 'Từ lúc đăng ký đến buổi học thử',
     steps: [
-      { title: 'Đăng ký', text: 'Điền lớp, môn học, khu vực và khung giờ em rảnh.' },
+      { title: 'Đăng ký', text: 'Để lại tên, số điện thoại, lớp và môn cần học.' },
       { title: 'Trao đổi', text: 'Đạt hoặc Nguyên liên hệ để hiểu chương trình em đang học và chỗ em còn vướng.' },
       { title: 'Học thử', text: 'Em học thử với gia sư hợp với môn và chương trình của mình.' },
       { title: 'Quyết định', text: 'Thấy hợp thì hai bên mới thống nhất lộ trình, lịch học và học phí.' },
@@ -297,32 +295,24 @@ export const vi = {
 
   form: {
     title: 'Đăng ký học thử',
-    text: 'Cho chúng tôi biết em học lớp mấy và cần môn nào. Đạt hoặc Nguyên sẽ liên hệ lại để hẹn buổi học thử.',
+    text: 'Điền bốn mục dưới đây. Đạt hoặc Nguyên sẽ gọi lại để hẹn buổi học thử.',
     close: 'Đóng',
-    requiredNote: 'Các mục có dấu * là bắt buộc.',
     labels: {
-      registrant: 'Người đăng ký', name: 'Họ và tên người liên hệ', phone: 'Số điện thoại / Zalo', grade: 'Khối lớp',
-      curriculum: 'Chương trình học', subjects: 'Môn học cần hỗ trợ', email: 'Email', school: 'Trường học',
-      area: 'Khu vực học', tutor: 'Gia sư mong muốn', mode: 'Hình thức học',
-      schedule: 'Khung giờ mong muốn', goals: 'Mục tiêu học tập', difficulty: 'Khó khăn hiện tại', note: 'Ghi chú bổ sung',
-      isMinor: 'Em chưa đủ 18 tuổi', guardianName: 'Họ và tên phụ huynh hoặc người giám hộ',
-      guardianPhone: 'Số điện thoại phụ huynh', guardianPermission: 'Phụ huynh đã đồng ý cho em cung cấp thông tin liên hệ này.',
+      name: 'Họ và tên', phone: 'Số điện thoại / Zalo', grade: 'Lớp', subjects: 'Môn cần học',
+      tutor: 'Gia sư mong muốn', curriculum: 'Chương trình học', note: 'Lời nhắn',
     },
-    guardianNote: 'Với học sinh dưới 18 tuổi, chúng tôi cần liên hệ được với phụ huynh hoặc người giám hộ.',
-    more: 'Thêm thông tin để buổi học thử sát hơn (không bắt buộc)',
+    more: 'Dặn thêm (không bắt buộc)',
     choose: 'Chọn',
-    otherArea: 'Gần các khu vực trên',
-    placeholders: { phone: '09xx xxx xxx', schedule: 'Ví dụ: tối thứ 3, thứ 5 sau 19:00', difficulty: 'Ví dụ: hiểu bài trên lớp nhưng làm đề hay sai' },
+    chooseMany: 'Chọn một hoặc nhiều môn',
+    done: 'Xong',
+    placeholders: { phone: '09xx xxx xxx', note: 'Ví dụ: em rảnh tối thứ 3 và thứ 5, học ở Vinhomes Central Park' },
     options: {
-      registrant: registrantLabels as Record<Registrant, string>,
       curriculum: curriculumLabels as Record<Curriculum, string>,
       subject: subjectLabels as Record<Subject, string>,
       tutor: tutorLabels as Record<Tutor, string>,
-      mode: modeLabels as Record<Mode, string>,
-      goal: goalLabels as Record<Goal, string>,
     },
     grade: { prefix: 'Lớp', other: 'Khác' },
-    consent: ['Tôi đồng ý để D&N Academy sử dụng thông tin trên nhằm liên hệ và tư vấn, theo', 'Chính sách bảo mật'],
+    consent: ['Tôi đồng ý để D&N Academy liên hệ tư vấn, theo', 'Chính sách bảo mật', 'Nếu em dưới 18 tuổi, phụ huynh đã đồng ý cho em đăng ký.'],
     submit: 'Đăng ký học thử',
     sending: 'Đang gửi…',
     honeypot: 'Để trống ô này',
@@ -342,7 +332,7 @@ export const vi = {
   },
 
   privacy: [
-    { title: 'Thông tin chúng tôi thu thập', text: 'Khi bạn gửi biểu mẫu đăng ký, chúng tôi lưu những thông tin bạn điền: tên và số điện thoại người liên hệ, khối lớp, chương trình, môn học, cùng các mục không bắt buộc nếu bạn chọn cung cấp. Với học sinh dưới 18 tuổi, chúng tôi lưu thêm thông tin liên hệ của phụ huynh hoặc người giám hộ. Chúng tôi không yêu cầu giấy tờ tùy thân, thông tin sức khỏe hay thông tin thanh toán.' },
+    { title: 'Thông tin chúng tôi thu thập', text: 'Khi bạn gửi biểu mẫu đăng ký, chúng tôi lưu những thông tin bạn điền: tên và số điện thoại người liên hệ, lớp, môn học, cùng các mục không bắt buộc nếu bạn chọn cung cấp. Học sinh dưới 18 tuổi cần được phụ huynh hoặc người giám hộ đồng ý trước khi gửi. Chúng tôi không yêu cầu giấy tờ tùy thân, thông tin sức khỏe hay thông tin thanh toán.' },
     { title: 'Mục đích sử dụng', text: 'Thông tin chỉ được dùng để liên hệ, tư vấn và sắp xếp việc học. Chúng tôi không bán thông tin và không dùng thông tin cho quảng cáo của bên khác.' },
     { title: 'Ai có thể xem', text: 'Hai nhà sáng lập D&N Academy, thông qua khu vực quản trị có mật khẩu. Dữ liệu được lưu trên hạ tầng của nhà cung cấp dịch vụ lưu trữ website và cơ sở dữ liệu; nếu chúng tôi bật thông báo qua email hoặc bảng tính, các dịch vụ đó cũng xử lý một phần thông tin.' },
     { title: 'Bảo vệ và lưu giữ', text: 'Quyền truy cập được giới hạn và các thay đổi quan trọng được ghi lại. Chúng tôi giữ thông tin trong thời gian cần thiết cho việc tư vấn và học tập, và xóa khi bạn yêu cầu hoặc khi không còn cần nữa.' },

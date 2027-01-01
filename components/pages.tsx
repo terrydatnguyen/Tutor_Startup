@@ -27,7 +27,7 @@ export function Home({ t, lang }: PageProps) {
         <Clouds row="far" />
         <City id="morning"><ul className="pins">{t.areas.map((area, index) => <li key={area} style={{ left: `${pins[index]}%` }}>{area}</li>)}</ul></City>
         <Clouds row="near" />
-        <Planes id="wide" layout="wide" /><Planes id="tall" layout="tall" />
+        <Planes id="wide" layout="wide" />
         <div className="container hero-text">
           <h1>{t.hero.title.map((line) => <span key={line}>{line} </span>)}</h1>
         </div>

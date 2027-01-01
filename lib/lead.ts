@@ -48,7 +48,8 @@ export type LeadInput = {
   consent: boolean;
 };
 
-export type LeadData = LeadInput & { registrant: Registrant; grade: Grade; curriculum: Curriculum };
+/** The form asks only for a name, a phone number, the grade and the subjects; the rest may be empty. */
+export type LeadData = LeadInput & { grade: Grade };
 export type LeadField = keyof LeadInput;
 export type LeadErrorCode = 'required' | 'phone' | 'email' | 'long' | 'invalid';
 export type LeadErrors = Partial<Record<LeadField, LeadErrorCode>>;
@@ -111,7 +112,7 @@ export function validateLead(raw: unknown): { data: LeadData; errors: null } | {
     return normalized ?? value;
   };
 
-  const registrant = choice('registrant', registrants, true);
+  const registrant = choice('registrant', registrants);
   const minorStudent = registrant === 'student' && source.isMinor !== false;
   const data = {
     registrant,
@@ -122,7 +123,7 @@ export function validateLead(raw: unknown): { data: LeadData; errors: null } | {
     guardianPhone: minorStudent ? phone('guardianPhone') : '',
     guardianPermission: minorStudent && source.guardianPermission === true,
     grade: choice('grade', grades, true),
-    curriculum: choice('curriculum', curricula, true),
+    curriculum: choice('curriculum', curricula),
     subjects: list('subjects', subjects, true),
     email: text('email'),
     school: text('school'),

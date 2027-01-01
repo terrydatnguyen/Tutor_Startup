@@ -10,9 +10,10 @@ export const statusLabels: Record<Status, string> = {
   'follow-up': 'Cần theo dõi',
   closed: 'Đã đóng',
 };
-export const registrantLabels: Record<Registrant, string> = { parent: 'Phụ huynh', student: 'Học sinh' };
+export const registrantLabels: Record<Registrant | '', string> = { '': 'Chưa rõ', parent: 'Phụ huynh', student: 'Học sinh' };
 export const gradeLabel = (grade: Grade) => (grade === 'other' ? 'Khác' : `Lớp ${grade}`);
-export const curriculumLabels: Record<Curriculum, string> = {
+export const curriculumLabels: Record<Curriculum | '', string> = {
+  '': 'Chưa rõ chương trình',
   moet: 'Bộ GD&ĐT',
   bilingual: 'Song ngữ',
   'cambridge-primary': 'Cambridge Primary',

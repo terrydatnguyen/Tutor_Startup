@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import type { Content } from '@/content';
 import { href, pageKeys, routes, type Lang } from '@/lib/routes';
-import { NavIcon } from './marks';
 
 export function Header({ lang, nav, ui }: { lang: Lang; nav: Content['nav']; ui: Content['ui'] }) {
   const pathname = usePathname();
@@ -30,7 +29,7 @@ export function Header({ lang, nav, ui }: { lang: Lang; nav: Content['nav']; ui:
         <nav aria-label={ui.mainNav}>
           <ul>
             {(Object.keys(nav) as (keyof typeof nav)[]).map((key) => (
-              <li key={key}><Link href={href(lang, key)} aria-current={current === key ? 'page' : undefined}><NavIcon name={key} />{nav[key]}</Link></li>
+              <li key={key}><Link href={href(lang, key)} aria-current={current === key ? 'page' : undefined}>{nav[key]}</Link></li>
             ))}
           </ul>
         </nav>

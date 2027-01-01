@@ -78,7 +78,7 @@ export const en: Content = {
   trial: {
     title: 'From sign-up to the trial lesson',
     steps: [
-      { title: 'Sign up', text: 'Fill in the grade, subject, area and free times.' },
+      { title: 'Sign up', text: 'Leave a name, a phone number, the grade and the subjects.' },
       { title: 'Talk', text: 'Đạt or Nguyên gets in touch to learn about the curriculum and what feels difficult.' },
       { title: 'Try a lesson', text: 'The student has a trial lesson with the tutor who fits the subject and curriculum.' },
       { title: 'Decide', text: 'If it feels right, we then agree on the plan, the schedule and the fees.' },
@@ -273,24 +273,18 @@ export const en: Content = {
 
   form: {
     title: 'Book a trial lesson',
-    text: 'Tell us the grade and the subjects. Đạt or Nguyên will get back to you to set a time for the trial lesson.',
+    text: 'Just the four fields below. Đạt or Nguyên will call you back to set a time.',
     close: 'Close',
-    requiredNote: 'Fields marked * are required.',
     labels: {
-      registrant: 'I am a', name: 'Contact’s full name', phone: 'Phone / Zalo', grade: 'Grade', curriculum: 'Curriculum',
-      subjects: 'Subjects that need support', email: 'Email', school: 'School', area: 'Lesson area',
-      tutor: 'Preferred tutor', mode: 'Lesson format', schedule: 'Preferred times',
-      goals: 'Learning goals', difficulty: 'Current difficulties', note: 'Additional notes', isMinor: 'I am under 18',
-      guardianName: 'Parent or guardian’s full name', guardianPhone: 'Parent or guardian’s phone',
-      guardianPermission: 'My parent or guardian agreed that I can share this contact.',
+      name: 'Full name', phone: 'Phone / Zalo', grade: 'Grade', subjects: 'Subjects',
+      tutor: 'Preferred tutor', curriculum: 'Curriculum', note: 'Message',
     },
-    guardianNote: 'For students under 18, we need to be able to reach a parent or guardian.',
-    more: 'Add details for a better trial lesson (optional)',
+    more: 'Add a note (optional)',
     choose: 'Choose',
-    otherArea: 'Near the areas above',
-    placeholders: { phone: '09xx xxx xxx', schedule: 'E.g. Tuesday and Thursday after 7 pm', difficulty: 'E.g. understands in class but makes mistakes in tests' },
+    chooseMany: 'Choose one or more',
+    done: 'Done',
+    placeholders: { phone: '09xx xxx xxx', note: 'E.g. free on Tuesday and Thursday evenings, lessons in Vinhomes Central Park' },
     options: {
-      registrant: { parent: 'Parent', student: 'Student' },
       curriculum: {
         moet: 'Vietnamese national', bilingual: 'Bilingual', 'cambridge-primary': 'Cambridge Primary',
         'cambridge-lower-secondary': 'Cambridge Lower Secondary', igcse: 'Cambridge IGCSE', 'a-level': 'Cambridge AS & A-Level', other: 'Other curriculum',
@@ -301,15 +295,9 @@ export const en: Content = {
         science: 'Science', other: 'Other subject',
       },
       tutor: { dat: 'Nguyễn Tấn Đạt', nguyen: 'Huỳnh Lâm Nguyên', ngan: 'Nguyễn Gia Ngân', advise: 'Please advise' },
-      mode: { offline: 'In person', online: 'Online', flexible: 'Flexible' },
-      goal: {
-        foundation: 'Strengthen foundations', grades: 'Improve grades', 'catch-up': 'Catch up after falling behind', advance: 'Advanced study',
-        tests: 'Prepare for tests', 'cambridge-exam': 'Prepare for Cambridge exams', 'study-skills': 'Develop study skills',
-        logic: 'Develop logical thinking', other: 'Other goal',
-      },
     },
     grade: { prefix: 'Grade', other: 'Other' },
-    consent: ['I agree that D&N Academy may use these details to contact and advise me, under the', 'Privacy policy'],
+    consent: ['I agree that D&N Academy may contact me, under the', 'Privacy policy', 'If I am under 18, my parent agreed that I can register.'],
     submit: 'Book a trial lesson',
     sending: 'Sending…',
     honeypot: 'Leave this empty',
@@ -329,7 +317,7 @@ export const en: Content = {
   },
 
   privacy: [
-    { title: 'What we collect', text: 'When you send the registration form we store what you enter: the contact’s name and phone number, grade, curriculum and subjects, plus any optional details you choose to give. For students under 18 we also store a parent or guardian’s contact details. We do not ask for identity documents, health information or payment details.' },
+    { title: 'What we collect', text: 'When you send the registration form we store what you enter: the contact’s name and phone number, grade and subjects, plus any optional details you choose to give. Students under 18 need a parent or guardian’s agreement before sending. We do not ask for identity documents, health information or payment details.' },
     { title: 'How we use it', text: 'Only to contact you, give advice and arrange lessons. We do not sell your information or use it for third-party advertising.' },
     { title: 'Who can see it', text: 'The two founders of D&N Academy, through a password-protected admin area. Data is stored on the infrastructure of our website and database hosting providers; if we turn on email or spreadsheet notifications, those services also process part of it.' },
     { title: 'Protection and retention', text: 'Access is limited and important changes are logged. We keep information for as long as it is needed for advice and lessons, and delete it when you ask or when it is no longer needed.' },

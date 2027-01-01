@@ -168,8 +168,6 @@ export function City({ id, children }: { id: string; children?: ReactNode }) {
 const trails = {
   /** The opening on a wide screen: one plane on each side of the headline. */
   wide: ['M-60 255C30 225 110 255 116 327C120 395 24 401 34 335C46 255 140 425 318 311', 'M-60 500C260 570 540 500 760 415C900 360 1010 330 1120 330C1240 330 1290 440 1200 462C1100 482 1070 360 1180 280C1260 222 1330 150 1396 60'],
-  /** The opening on a phone: both planes between the headline and the city. */
-  tall: ['M1000 610C860 660 640 640 590 540C548 452 660 400 700 470C738 540 600 580 560 500C528 430 640 380 780 316', 'M-420 640C-160 690 120 650 240 520C330 420 250 330 190 390C130 456 260 510 350 420C440 330 520 220 690 128'],
   /** Side by side, at the top of the inner pages and at the end. */
   pair: ['M-300 690C-60 700 180 560 340 520S600 470 770 316', 'M-420 640C-160 650 80 500 240 460S500 350 660 170'],
 };

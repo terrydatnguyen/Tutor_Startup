@@ -23,8 +23,14 @@ test('a complete request is accepted and cleaned', () => {
 });
 
 test('required fields and consent are enforced', () => {
-  assert.deepEqual(Object.keys(validateLead({}).errors ?? {}).sort(), ['consent', 'curriculum', 'grade', 'name', 'phone', 'registrant', 'subjects']);
+  assert.deepEqual(Object.keys(validateLead({}).errors ?? {}).sort(), ['consent', 'grade', 'name', 'phone', 'subjects']);
   assert.deepEqual(validateLead(null).errors, validateLead({}).errors);
+});
+
+test('the short form needs only a name, a phone number, the grade and the subjects', () => {
+  const { data, errors } = validateLead({ name: 'B', phone: '0901234567', grade: '9', subjects: ['math', 'physics'], consent: true });
+  assert.equal(errors, null);
+  assert.deepEqual([data?.registrant, data?.curriculum, data?.subjects], ['', '', ['math', 'physics']]);
 });
 
 test('students under 18 need a guardian contact and permission; adults do not', () => {

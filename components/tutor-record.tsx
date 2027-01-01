@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNo
 import { flushSync } from 'react-dom';
 
 const flight = { duration: 850, easing: 'cubic-bezier(.5,.05,.2,1)' };
+/** Safari can show the far side of a turned card in mirror writing, so each side is also hidden while it faces away. */
+const appear: Keyframe[] = [{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }];
+const vanish: Keyframe[] = [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }];
 
 /**
  * A playing card. With a mouse it turns over to show the main facts; on touch screens its front carries them instead.
@@ -27,9 +30,11 @@ export function TutorRecord({
   const card = useRef<HTMLAnchorElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
+  const face = useRef<HTMLDivElement>(null);
   const reverse = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
-  const motion = useRef<Animation>(null);
+  /** The sheet first, then its two sides. */
+  const motion = useRef<Animation[]>([]);
   const [away, setAway] = useState(false);
   const byKeyboard = useRef(false);
   const hash = `#${person}`;
@@ -57,10 +62,11 @@ export function TutorRecord({
     scroller.current!.scrollTop = 0;
     setAway(true);
     if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    motion.current = sheet.current!.animate(
-      [{ transform: atCard() }, { transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg)' }],
-      flight,
-    );
+    motion.current = [
+      sheet.current!.animate([{ transform: atCard() }, { transform: 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg)' }], flight),
+      face.current!.animate(appear, flight),
+      reverse.current!.animate(vanish, flight),
+    ];
   }, [atCard]);
 
   const close = useCallback(() => {
@@ -68,18 +74,20 @@ export function TutorRecord({
     if (!panel?.open || 'closing' in panel.dataset) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return panel.close();
     const now = getComputedStyle(sheet.current!).transform;
-    const midway = motion.current?.playState === 'running';
+    const midway = motion.current[0]?.playState === 'running';
     panel.dataset.closing = '';
     if (midway) {
       // Closed before it arrived: fly the same path back.
-      motion.current!.reverse();
+      motion.current.forEach((animation) => animation.reverse());
     } else {
-      motion.current = sheet.current!.animate(
-        [{ transform: now === 'none' ? 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg)' : now }, { transform: atCard() }],
-        { ...flight, duration: 620, fill: 'forwards' },
-      );
+      const back: KeyframeAnimationOptions = { ...flight, duration: 620, fill: 'forwards' };
+      motion.current = [
+        sheet.current!.animate([{ transform: now === 'none' ? 'translate3d(0, 0, 0) scale3d(1, 1, 1) rotateY(0deg)' : now }, { transform: atCard() }], back),
+        face.current!.animate(vanish, back),
+        reverse.current!.animate(appear, back),
+      ];
     }
-    motion.current!.onfinish = () => panel.close();
+    motion.current[0].onfinish = () => panel.close();
   }, [atCard]);
 
   useEffect(() => {
@@ -101,8 +109,8 @@ export function TutorRecord({
   }
 
   function landed() {
-    motion.current?.cancel();
-    motion.current = null;
+    motion.current.forEach((animation) => animation.cancel());
+    motion.current = [];
     // A hidden link cannot take focus, so the card has to be back on the table first.
     flushSync(() => setAway(false));
     card.current?.focus({ preventScroll: true, focusVisible: byKeyboard.current } as FocusOptions);
@@ -138,7 +146,7 @@ export function TutorRecord({
         onClick={(event) => { if (event.target === event.currentTarget) close(); }}
       >
         <div ref={sheet} className="tutor-sheet">
-          <div className="tutor-sheet-face">
+          <div ref={face} className="tutor-sheet-face">
             <div className="tutor-sheet-top">
               {corner}
               <button type="button" className="tutor-close" autoFocus onClick={close} aria-label={closeLabel}>
@@ -146,7 +154,7 @@ export function TutorRecord({
               </button>
             </div>
             <div ref={scroller} className="tutor-scroll" tabIndex={0} role="region" aria-labelledby={`profile-${person}`}>{children}</div>
-            <div className="tutor-sheet-end">{action}{corner}</div>
+            <div className="tutor-sheet-end">{action}</div>
           </div>
           <div ref={reverse} className="tutor-sheet-back" aria-hidden="true">{front}{back}</div>
         </div>

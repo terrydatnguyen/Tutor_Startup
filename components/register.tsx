@@ -5,20 +5,21 @@ import {
 } from 'react';
 import type { Content } from '@/content';
 import {
-  curricula, emptyLead, goals, grades, modes, registrants, subjects, tutors, validateLead,
+  curricula, emptyLead, grades, subjects, tutors, validateLead,
   type LeadErrors, type LeadField, type LeadInput,
 } from '@/lib/lead';
-import { areaLabels } from '@/lib/labels';
 import type { Lang } from '@/lib/routes';
 import { Send } from './marks';
+import { MultiSelect } from './multi-select';
 
 type Form = Content['form'];
 type Prefill = Partial<LeadInput>;
 type SendError = keyof Form['errors'];
 
 const RegisterContext = createContext<(prefill?: Prefill) => void>(() => {});
-const draftKey = 'dn-consultation-draft';
-const optionalFields: LeadField[] = ['email', 'school', 'tutor', 'mode', 'schedule', 'goals', 'difficulty', 'note'];
+const draftKey = 'dn-trial-draft';
+/** Everything else is asked when we call back. */
+const optionalFields: LeadField[] = ['tutor', 'curriculum', 'note'];
 
 /** crypto.randomUUID needs HTTPS; this also works when testing from a phone over plain http. */
 function uuid() {
@@ -37,7 +38,7 @@ export function RegisterButton({ children, className = 'button', prefill, plain 
   );
 }
 
-export function RegisterProvider({ lang, form, areas, privacyHref, children }: { lang: Lang; form: Form; areas: string[]; privacyHref: string; children: ReactNode }) {
+export function RegisterProvider({ lang, form, privacyHref, children }: { lang: Lang; form: Form; privacyHref: string; children: ReactNode }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const openedAt = useRef(0);
@@ -72,7 +73,6 @@ export function RegisterProvider({ lang, form, areas, privacyHref, children }: {
 
   const open = useCallback((prefill?: Prefill) => {
     if (prefill) setLead((current) => ({ ...current, ...prefill }));
-    if (prefill?.tutor || prefill?.mode) setShowMore(true);
     openedAt.current ||= Date.now();
     dialogRef.current?.showModal();
     titleRef.current?.focus();
@@ -132,51 +132,22 @@ export function RegisterProvider({ lang, form, areas, privacyHref, children }: {
   const errorText = (field: LeadField) =>
     errors[field] && <p className="field-error" id={`lead-${field}-error`}>{form.fieldErrors[errors[field]]}</p>;
 
-  type TextField = 'name' | 'phone' | 'guardianName' | 'guardianPhone' | 'email' | 'school' | 'schedule';
-  const textField = (field: TextField, props: React.InputHTMLAttributes<HTMLInputElement> = {}) => (
+  const textField = (field: 'name' | 'phone', props: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div className="field">
-      <label htmlFor={`lead-${field}`}>{form.labels[field]}{props.required && ' *'}</label>
-      <input id={`lead-${field}`} value={lead[field]} onChange={(event) => set(field, event.target.value)} {...props} {...errorProps(field)} />
-      {errorText(field)}
-    </div>
-  );
-  const areaField = (field: 'difficulty' | 'note', placeholder?: string) => (
-    <div className="field wide">
       <label htmlFor={`lead-${field}`}>{form.labels[field]}</label>
-      <textarea id={`lead-${field}`} rows={3} maxLength={1000} placeholder={placeholder} value={lead[field]} onChange={(event) => set(field, event.target.value)} {...errorProps(field)} />
+      <input id={`lead-${field}`} required value={lead[field]} onChange={(event) => set(field, event.target.value)} {...props} {...errorProps(field)} />
       {errorText(field)}
     </div>
   );
-  const selectField = <K extends 'grade' | 'curriculum' | 'area' | 'tutor' | 'mode'>(field: K, options: readonly LeadInput[K][], label: (value: LeadInput[K]) => string, required = false) => (
+  const selectField = <K extends 'grade' | 'curriculum' | 'tutor'>(field: K, options: readonly LeadInput[K][], label: (value: LeadInput[K]) => string, required = false) => (
     <div className="field">
-      <label htmlFor={`lead-${field}`}>{form.labels[field]}{required && ' *'}</label>
+      <label htmlFor={`lead-${field}`}>{form.labels[field]}</label>
       <select id={`lead-${field}`} required={required} value={lead[field]} onChange={(event) => set(field, event.target.value as LeadInput[K])} {...errorProps(field)}>
         <option value="">{form.choose}</option>
         {options.map((option) => <option key={option} value={option}>{label(option)}</option>)}
       </select>
       {errorText(field)}
     </div>
-  );
-  const checkGroup = <K extends 'subjects' | 'goals'>(field: K, options: LeadInput[K][number][], label: (value: never) => string, required = false) => (
-    <fieldset className="field wide" tabIndex={-1} {...errorProps(field)}>
-      <legend>{form.labels[field]}{required && ' *'}</legend>
-      <div className="choices">
-        {options.map((option) => {
-          const selected = lead[field] as string[];
-          return (
-            <label key={option} className="choice">
-              <input
-                type="checkbox"
-                checked={selected.includes(option)}
-                onChange={(event) => set(field, (event.target.checked ? [...selected, option] : selected.filter((item) => item !== option)) as LeadInput[K])}
-              />
-              <span>{label(option as never)}</span>
-            </label>
-          );
-        })}
-      </div>
-      {errorText(field)}
-    </fieldset>
   );
 
   const value = useMemo(() => open, [open]);
@@ -206,61 +177,36 @@ export function RegisterProvider({ lang, form, areas, privacyHref, children }: {
           ) : (
             <form onSubmit={submit} noValidate>
               <p className="register-intro">{form.text}</p>
-              <p className="hint">{form.requiredNote}</p>
               <div className="form-grid">
-                <fieldset className="field wide" tabIndex={-1} {...errorProps('registrant')}>
-                  <legend>{form.labels.registrant} *</legend>
-                  <div className="choices">
-                    {registrants.map((option) => (
-                      <label key={option} className="choice">
-                        <input type="radio" name="registrant" checked={lead.registrant === option} onChange={() => set('registrant', option)} />
-                        <span>{form.options.registrant[option]}</span>
-                      </label>
-                    ))}
-                  </div>
-                  {errorText('registrant')}
-                </fieldset>
-                {textField('name', { required: true, autoComplete: 'name', maxLength: 100 })}
-                {textField('phone', { required: true, type: 'tel', autoComplete: 'tel', placeholder: form.placeholders.phone, maxLength: 30 })}
-                {lead.registrant === 'student' && (
-                  <div className="guardian wide">
-                    <label className="check">
-                      <input type="checkbox" checked={lead.isMinor} onChange={(event) => set('isMinor', event.target.checked)} />
-                      <span>{form.labels.isMinor}</span>
-                    </label>
-                    {lead.isMinor && (
-                      <div className="form-grid">
-                        <p className="hint wide">{form.guardianNote}</p>
-                        {textField('guardianName', { required: true, maxLength: 100 })}
-                        {textField('guardianPhone', { required: true, type: 'tel', maxLength: 30 })}
-                        <div className="wide">
-                          <label className="check">
-                            <input type="checkbox" checked={lead.guardianPermission} onChange={(event) => set('guardianPermission', event.target.checked)} {...errorProps('guardianPermission')} />
-                            <span>{form.labels.guardianPermission} *</span>
-                          </label>
-                          {errorText('guardianPermission')}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
+                {textField('name', { autoComplete: 'name', maxLength: 100 })}
+                {textField('phone', { type: 'tel', autoComplete: 'tel', placeholder: form.placeholders.phone, maxLength: 30 })}
                 {selectField('grade', grades, (option) => (option === 'other' ? form.grade.other : `${form.grade.prefix} ${option}`), true)}
-                {selectField('curriculum', curricula, (option) => (option ? form.options.curriculum[option] : ''), true)}
-                {selectField('area', [...areaLabels, form.otherArea], (option) => areas[areaLabels.indexOf(option)] ?? option)}
-                {checkGroup('subjects', [...subjects], (option) => form.options.subject[option], true)}
+                <div className="field">
+                  <span className="label" id="lead-subjects-label">{form.labels.subjects}</span>
+                  <MultiSelect
+                    id="lead-subjects"
+                    labelId="lead-subjects-label"
+                    placeholder={form.chooseMany}
+                    done={form.done}
+                    options={subjects.map((subject) => ({ value: subject, label: form.options.subject[subject] }))}
+                    value={lead.subjects}
+                    onChange={(next) => set('subjects', next)}
+                    errorId={errors.subjects && 'lead-subjects-error'}
+                  />
+                  {errorText('subjects')}
+                </div>
               </div>
 
               <details className="more" open={showMore} onToggle={(event) => setShowMore(event.currentTarget.open)}>
-                <summary>{form.more}</summary>
+                <summary><span>{form.more}</span>{lead.tutor && !showMore && <small>{form.labels.tutor}: {form.options.tutor[lead.tutor]}</small>}</summary>
                 <div className="form-grid">
                   {selectField('tutor', tutors, (option) => (option ? form.options.tutor[option] : ''))}
-                  {selectField('mode', modes, (option) => (option ? form.options.mode[option] : ''))}
-                  {textField('school', { maxLength: 150 })}
-                  {textField('email', { type: 'email', autoComplete: 'email', maxLength: 254 })}
-                  <div className="wide">{textField('schedule', { maxLength: 200, placeholder: form.placeholders.schedule })}</div>
-                  {checkGroup('goals', [...goals], (option) => form.options.goal[option])}
-                  {areaField('difficulty', form.placeholders.difficulty)}
-                  {areaField('note')}
+                  {selectField('curriculum', curricula, (option) => (option ? form.options.curriculum[option] : ''))}
+                  <div className="field wide">
+                    <label htmlFor="lead-note">{form.labels.note}</label>
+                    <textarea id="lead-note" rows={2} maxLength={1000} placeholder={form.placeholders.note} value={lead.note} onChange={(event) => set('note', event.target.value)} {...errorProps('note')} />
+                    {errorText('note')}
+                  </div>
                 </div>
               </details>
 
@@ -271,7 +217,7 @@ export function RegisterProvider({ lang, form, areas, privacyHref, children }: {
               <div className="consent">
                 <label className="check">
                   <input type="checkbox" checked={lead.consent} onChange={(event) => set('consent', event.target.checked)} {...errorProps('consent')} />
-                  <span>{form.consent[0]} <a href={privacyHref} target="_blank">{form.consent[1]}</a>. *</span>
+                  <span>{form.consent[0]} <a href={privacyHref} target="_blank">{form.consent[1]}</a>. {form.consent[2]}</span>
                 </label>
                 {errorText('consent')}
               </div>
