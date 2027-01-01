@@ -3,8 +3,8 @@ import type { Content } from './vi';
 export const en: Content = {
   meta: {
     home: {
-      title: 'D&N Academy – One-to-one tutoring for Vinhomes Central Park and Golden River students',
-      description: 'One-to-one tutoring from Grade 1 to Grade 12 for the Vietnamese national, bilingual and Cambridge curricula. Lessons in Vinhomes Central Park, Golden River, District 1, District 2, District 4 and Bình Thạnh.',
+      title: 'D&N Academy | Beyond grades. Beyond limits.',
+      description: 'One-to-one tutoring in Ho Chi Minh City for Grades 1 to 12, covering the Vietnamese national, bilingual and Cambridge curricula. In person or online.',
     },
     records: { title: 'Tutor records', description: 'Education, scores, scholarships and teaching experience of Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên and Nguyễn Gia Ngân.' },
     // story: { title: 'The story of Đạt and Nguyên', description: 'One from Vinschool, one from VAS and Cambridge: the story of the two founders of D&N Academy.' },

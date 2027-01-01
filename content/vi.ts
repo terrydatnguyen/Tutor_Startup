@@ -19,8 +19,8 @@ type PersonText = {
 export const vi = {
   meta: {
     home: {
-      title: 'D&N Academy – Gia sư 1 kèm 1 cho học sinh Vinhomes Central Park, Golden River',
-      description: 'Gia sư 1 kèm 1 từ lớp 1 đến lớp 12, chương trình Bộ GD&ĐT, song ngữ và Cambridge. Nhận lớp tại Vinhomes Central Park, Golden River, Quận 1, Quận 2, Quận 4 và Bình Thạnh.',
+      title: 'D&N Academy | Vượt qua điểm số. Vượt qua giới hạn.',
+      description: 'Gia sư 1 kèm 1 cho học sinh lớp 1 đến lớp 12 tại TP.HCM, theo chương trình Bộ GD&ĐT, song ngữ và Cambridge. Học trực tiếp hoặc trực tuyến.',
     },
     records: { title: 'Hồ sơ gia sư', description: 'Học vấn, điểm số, học bổng và kinh nghiệm giảng dạy của Nguyễn Tấn Đạt, Huỳnh Lâm Nguyên và Nguyễn Gia Ngân.' },
     // story: { title: 'Câu chuyện của Đạt và Nguyên', description: 'Một người từ Vinschool, một người từ VAS và Cambridge: câu chuyện của hai nhà sáng lập D&N Academy.' },
